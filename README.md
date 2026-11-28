@@ -24,7 +24,7 @@
 - [ ] Add centralized logging facility to Hera
 - [ ] Make all logs point to Hera instead of local files
 - [ ] Set up pxeboot
-- [ ] Dynamically add DN42 advertisement to Tailscale
+- [x] Dynamically add DN42 advertisement to Tailscale
 - [ ] Make reverse-DNS automatically set its records based on the respective forward DNS
   - [x] IPv4
   - [ ] IPv6

@@ -1,22 +1,38 @@
 { config, lib, ... }:
 let
-  DN42Hosts = [
-    "poseidon"
-    "xenoi"
-    "zeus"
-  ];
+  ipv4Blocks = lib.flatten (
+    map (iface: config.networking.interfaces.${iface}.ipv4.addresses) (
+      builtins.attrNames config.networking.interfaces
+    )
+  );
+  ipv4Addresses = map (addresses: addresses.address) ipv4Blocks;
+  ipv6Blocks = lib.flatten (
+    map (iface: config.networking.interfaces.${iface}.ipv6.addresses) (
+      builtins.attrNames config.networking.interfaces
+    )
+  );
+  ipv6Addresses = map (addresses: addresses.address) ipv6Blocks;
+
   advertisedRoutes = builtins.concatStringsSep "," (
-    [
+    (lib.optionals (lib.any (x: x) (map (ip: lib.hasPrefix "10.0.111." ip) ipv4Addresses)) [
       "10.0.111.0/24"
+    ])
+    ++ (lib.optionals (lib.any (x: x) (map (ip: lib.hasPrefix "10.0.116." ip) ipv4Addresses)) [
       "10.0.116.0/24"
-      "2a07:54c1:4932:111::/64"
-      "2a07:54c1:4932:116::/64"
-    ]
-    ++ lib.optionals (builtins.elem config.networking.hostName DN42Hosts) [
+    ])
+    ++ (lib.optionals (lib.any (x: x) (map (ip: lib.hasPrefix "172.23.99." ip) ipv4Addresses)) [
       "172.20.0.0/14"
       "172.31.0.0/16"
+    ])
+    ++ (lib.optionals (lib.any (x: x) (
+      map (ip: lib.hasPrefix "2a07:54c1:4932:111:" ip) ipv6Addresses
+    )) [ "2a07:54c1:4932:111::/64" ])
+    ++ (lib.optionals (lib.any (x: x) (
+      map (ip: lib.hasPrefix "2a07:54c1:4932:116:" ip) ipv6Addresses
+    )) [ "2a07:54c1:4932:111::/64" ])
+    ++ (lib.optionals (lib.any (x: x) (map (ip: lib.hasPrefix "fda7:54c1:4932:" ip) ipv6Addresses)) [
       "fd00::/8"
-    ]
+    ])
   );
 in
 {

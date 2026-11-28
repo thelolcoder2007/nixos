@@ -65,7 +65,8 @@ in
       in
       lib.optionalAttrs
         (
-          (getAllAddresses ifaceConf.ipv4.addresses != [""]) && (getAllAddresses ifaceConf.ipv6.addresses != [""])
+          (getAllAddresses ifaceConf.ipv4.addresses != [ "" ])
+          && (getAllAddresses ifaceConf.ipv6.addresses != [ "" ])
         )
         {
           A = (getAllAddresses ifaceConf.ipv4.addresses);
