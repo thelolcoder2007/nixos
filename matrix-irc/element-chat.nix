@@ -53,12 +53,11 @@ let
     '';
     destination = "/config.json";
   };
-  elementPackage = pkgs.element-web;
 
   # Add configuration file to Sable
   element-web-configured = pkgs.symlinkJoin {
     name = "element-web-configured";
-    paths = [ elementPackage ];
+    paths = [ pkgs.element-web ];
     postBuild = ''
       # Inject the config file into the root of the new derivation
       rm $out/config.json

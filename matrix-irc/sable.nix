@@ -14,7 +14,6 @@ let
       vapidPublicKey = "BCnS4SbHjeOaqVFW4wjt5xDt_pYIL62qMzKePfYF9fl9PQU14RieIaObh7nLR_9dQf4sykZa-CTrcjkgMIE1mcg";
       webPushAppID = "moe.sable.app.sygnal";
     };
-
     themeCatalogBaseUrl = "https://raw.githubusercontent.com/SableClient/themes/main/";
     themeCatalogApprovedHostPrefixes = [ "https://raw.githubusercontent.com/SableClient/themes/" ];
 
@@ -29,22 +28,24 @@ let
         "utwente.io"
         "matrix.org"
       ];
-
       gifs = {
         proxyUrl = "gifs.sable.moe";
         klipyApiKey = "IfeIBlDMvq0av2BcKPDuxwRqbnYRbS90yNqFHEkK2Ja207tkR5nssh3NIlJRCr76";
       };
     };
-
     hashRouter = {
       enabled = false;
       basename = "/";
     };
   };
-  sable = pkgs.callPackage ./pkg-sable/options.nix {
-    inherit (pkgs) sable;
-    inherit conf;
-  };
+  sable = pkgs.symlinkJoin (_finalAttrs: {
+    name = "sable-wrapped";
+    paths = [ pkgs.sable ];
+    postInstall = ''
+      	rm $out/config.json
+       cp ${builtins.toFile "sable-config.json" (builtins.toJSON conf)} $out/config.json
+    '';
+  });
 in
 {
   services.nginx = {
