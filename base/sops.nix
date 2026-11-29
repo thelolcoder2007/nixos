@@ -16,9 +16,12 @@ in
   sops = {
     defaultSopsFile = ../secrets/${hostname}.yml;
     defaultSopsFormat = "yaml";
-    age.sshKeyPaths = lib.mkForce [
-      "/nix/persist/var/lib/sops-nix/key.txt"
-    ];
+    age = {
+      keyFile = "/nix/persist/var/lib/sops-nix/keys.txt";
+      sshKeyPaths = lib.mkForce [
+        "/nix/persist/var/lib/sops-nix/key.txt"
+      ];
+    };
     gnupg.sshKeyPaths = lib.mkForce [ ];
   };
 }
