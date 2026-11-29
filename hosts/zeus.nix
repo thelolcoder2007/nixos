@@ -69,12 +69,11 @@ in
       };
     in
     [
-      (import ../networking/server/dhcp-server.nix {
+      (import ../networking/server/BOOTPS/dhcp-server.nix {
         inherit (DHCPconf) ipv4Config ipv6Config;
         inherit config lib;
         interface = "ens192";
       })
-      (import ../networking/client/static.nix { conf = staticConf; })
       (import ../networking/server/DNS/authoritative.nix {
         conf = DNSconf;
         inherit
@@ -91,6 +90,7 @@ in
         conf = staticDN42Conf;
       })
       # keep-sorted start
+      (import ../networking/client/static.nix { conf = staticConf; })
       ../base/base.nix
       ../monitoring/zabbix-agent.nix
       ../networking/client/resolv.conf.nix
@@ -100,7 +100,7 @@ in
       ../networking/server/ACME/stepca.nix
       ../networking/server/DNS/dnsdist.nix
       ../networking/server/firewall/default.nix
-      ../networking/server/tftp.nix
+      ../networking/server/BOOTPS/tftp.nix
       # keep-sorted end
     ];
   environment.systemPackages = with pkgs; [

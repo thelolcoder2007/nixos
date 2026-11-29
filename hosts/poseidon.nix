@@ -136,7 +136,7 @@ in
           mainIface
           ;
       })
-      (import ../networking/server/dhcp-server.nix {
+      (import ../networking/server/BOOTPS/dhcp-server.nix {
         inherit (DHCPconf) ipv4Config ipv6Config;
         inherit config lib;
         interface = "ens224";
