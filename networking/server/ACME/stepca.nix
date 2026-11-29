@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, pkgs, ... }:
 {
   imports = [
     ../../../base/sops.nix
@@ -69,4 +69,10 @@
       };
     };
   };
+  environment.systemPackages = with pkgs; [
+    step-cli
+    step-kms-plugin
+    step-ca
+    openssl
+  ];
 }

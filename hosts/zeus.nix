@@ -103,10 +103,4 @@ in
       ../networking/server/BOOTPS/tftp.nix
       # keep-sorted end
     ];
-  environment.systemPackages = with pkgs; [
-    step-cli
-    step-kms-plugin
-    step-ca
-    openssl
-  ];
 }
