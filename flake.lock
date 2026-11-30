@@ -132,6 +132,22 @@
         "type": "github"
       }
     },
+    "nixpkgs-small": {
+      "locked": {
+        "lastModified": 1796023865,
+        "narHash": "sha256-a3qcXzItuwDA89Bw+l1GQhAwoSdP64smx9SD3IvOkfE=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "38b4bf96a34a9343e8fb5ae7f87037cf04873548",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "ref": "nixos-unstable-small",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "bun2nix": "bun2nix",
@@ -139,6 +155,7 @@
         "factoriomods": "factoriomods",
         "nix-index-database": "nix-index-database",
         "nixpkgs": "nixpkgs",
+        "nixpkgs-small": "nixpkgs-small",
         "sops-nix": "sops-nix",
         "steamcmd-servers": "steamcmd-servers",
         "treefmt-nix": "treefmt-nix"
