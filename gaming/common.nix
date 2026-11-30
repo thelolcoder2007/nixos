@@ -11,4 +11,5 @@
   imports = [
     inputs.steamcmd-servers.nixosModules.steamcmd-servers
   ];
+  services.steamcmd-servers.enable = true;
 }

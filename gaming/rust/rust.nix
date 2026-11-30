@@ -10,19 +10,16 @@ let
 in
 {
   imports = [ ../common.nix ];
-  services.steamcmd-servers = {
+  services.steamcmd-servers.servers.rustds = lib.recursiveUpdate presets.rust {
     enable = true;
-    servers.rustds = lib.recursiveUpdate presets.rust {
-      enable = true;
-      executableArgs = [
-      	"-insecure"
-        "+server.port 28015"
-        "+server.worldsize 4000"
-        "+server.maxplayers 100"
-      ];
-      ports = { };
-      resources.memoryLimit = "8G";
-    };
+    executableArgs = [
+      "-insecure"
+      "+server.port 28015"
+      "+server.worldsize 4000"
+      "+server.maxplayers 100"
+    ];
+    ports = { };
+    resources.memoryLimit = "8G";
   };
   networking.firewall.allowedTCPPorts = [
     28015
@@ -35,8 +32,18 @@ in
   programs.nix-ld = {
     enable = lib.mkForce true;
     libraries = with pkgs; [
-    stdenv.cc.cc.lib zlib openssl curl icu libsodium
-    libdecor pango cairo glib wayland dbus
+      stdenv.cc.cc.lib
+      zlib
+      openssl
+      curl
+      icu
+      libsodium
+      libdecor
+      pango
+      cairo
+      glib
+      wayland
+      dbus
     ];
   };
 }

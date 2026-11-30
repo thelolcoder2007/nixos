@@ -38,7 +38,7 @@
   - [x] Minecraft
   - [x] OpenRCT2
   - [ ] OpenTTD
-  - [ ] Satisfactory
+  - [x] Satisfactory
   - [x] Rust
 - [ ] Decrease the amount of secrets Xenoi can read (it is a worrying amount)
 - [ ] Set up impermanence
