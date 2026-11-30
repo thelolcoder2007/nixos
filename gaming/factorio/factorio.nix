@@ -8,6 +8,7 @@
 {
   services.factorio = {
     enable = true;
+    package = inputs.nixpkgs-small.legacyPackages.${pkgs.stdenv.hostPlatform.system}.factorio-headless;
     admins = [ ];
     mods =
       let

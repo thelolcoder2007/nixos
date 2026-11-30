@@ -33,11 +33,11 @@
 - [ ] Make use of new lk-jwt-service options (matrix-irc/livekit.nix)
 - [x] Make up a name for games server
 - [ ] Add games
-  - [ ] Factorio
+  - [x] Factorio
   - [x] Mindustry
   - [x] Minecraft
   - [ ] OpenRCT2
-  - [x] OpenTTD
+  - [ ] OpenTTD
   - [x] Satisfactory
   - [ ] Rust
 - [ ] Decrease the amount of secrets Xenoi can read (it is a worrying amount)
