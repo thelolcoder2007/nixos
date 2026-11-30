@@ -26,11 +26,11 @@
 - [ ] Set up pxeboot
 - [ ] My own ROA as part of Poseidon's closure
 - [x] Dynamically add DN42 advertisement to Tailscale
-- [ ] Make reverse-DNS automatically set its records based on the respective forward DNS
+- [x] Make reverse-DNS automatically set its records based on the respective forward DNS
   - [x] IPv4
   - [x] IPv6
 - [ ] Add `nix-collect-garbage -d --except <the last derivation of these hosts>` makefile target
-- [ ] Make use of new lk-jwt-service options (matrix-irc/livekit.nix)
+- [ ] Make use of new lk-jwt-service options (matrix-irc/livekit.nix) (???)
 - [x] Make up a name for games server
 - [ ] Add games
   - [x] Factorio
