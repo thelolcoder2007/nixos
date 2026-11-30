@@ -48,7 +48,8 @@ let
       cp "${seedScenario}" ${parkFile}
     fi
   '';
-in {
+in
+{
   systemd.services.openrct2-ds = {
     wantedBy = [ "multi-user.target" ];
     after = [ "network.target" ];
@@ -81,7 +82,10 @@ in {
       ProtectControlGroups = true;
       ProtectClock = true;
       ProtectHostname = true;
-      RestrictAddressFamilies = [ "AF_INET" "AF_INET6" ];
+      RestrictAddressFamilies = [
+        "AF_INET"
+        "AF_INET6"
+      ];
       RestrictNamespaces = true;
       RestrictRealtime = true;
       RestrictSUIDSGID = true;
@@ -89,7 +93,11 @@ in {
       MemoryDenyWriteExecute = true;
       RemoveIPC = true;
       SystemCallArchitectures = "native";
-      SystemCallFilter = [ "@system-service" "~@privileged" "~@resources" ];
+      SystemCallFilter = [
+        "@system-service"
+        "~@privileged"
+        "~@resources"
+      ];
     };
   };
 

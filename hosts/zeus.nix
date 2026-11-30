@@ -98,9 +98,9 @@ in
       ../networking/client/tailscale.nix
       ../networking/server/ACME/stepca-nginx.nix
       ../networking/server/ACME/stepca.nix
+      ../networking/server/BOOTPS/tftp.nix
       ../networking/server/DNS/dnsdist.nix
       ../networking/server/firewall/default.nix
-      ../networking/server/BOOTPS/tftp.nix
       # keep-sorted end
     ];
 }
