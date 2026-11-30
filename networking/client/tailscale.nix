@@ -44,6 +44,7 @@ in
       "--accept-dns=false"
       "--advertise-routes"
       advertisedRoutes
+      "--ssh"
     ];
     useRoutingFeatures = "server";
     openFirewall = true;
