@@ -7,7 +7,7 @@ in
   imports = [ ../common.nix ];
 
   services.steamcmd-servers.servers.satisfactory = lib.recursiveUpdate presets.satisfactory {
-  	enable = true;
+    enable = true;
     executableArgs = [
       "-Port 7777"
       "-ReliablePort 8888"
@@ -22,7 +22,7 @@ in
 
   networking.firewall = {
     allowedTCPPorts = [
-    	7777
+      7777
       8888
     ];
     allowedUDPPorts = [
