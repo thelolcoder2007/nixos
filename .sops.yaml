@@ -21,6 +21,7 @@ creation_rules:
           - *pankration
           - *poseidon
           - *xenoi
+          - *xenoi-pq
           - *zeus
 
   # I want to phase this one out sometime soon(tm)
@@ -45,6 +46,7 @@ creation_rules:
           - *thomas-pq
           - *hera
           - *xenoi
+          - *xenoi-pq
 
   - path_regex: ^secrets/hermes.yml$
     key_groups:
@@ -53,6 +55,7 @@ creation_rules:
           - *thomas-pq
           - *hermes
           - *xenoi
+          - *xenoi-pq
 
   - path_regex: ^secrets/pankration.yml$
     key_groups:
@@ -61,6 +64,7 @@ creation_rules:
           - *thomas-pq
           - *pankration
           - *xenoi
+          - *xenoi-pq
 
   - path_regex: ^secrets/poseidon.yml$
     key_groups:
@@ -69,6 +73,7 @@ creation_rules:
           - *thomas-pq
           - *poseidon
           - *xenoi
+          - *xenoi-pq
 
   - path_regex: ^secrets/xenoi.yml$
     key_groups:
@@ -76,6 +81,7 @@ creation_rules:
           - *thomas
           - *thomas-pq
           - *xenoi
+          - *xenoi-pq
 
   - path_regex: ^secrets/zeus.yml$
     key_groups:
@@ -83,4 +89,5 @@ creation_rules:
           - *thomas
           - *thomas-pq
           - *xenoi
+          - *xenoi-pq
           - *zeus
