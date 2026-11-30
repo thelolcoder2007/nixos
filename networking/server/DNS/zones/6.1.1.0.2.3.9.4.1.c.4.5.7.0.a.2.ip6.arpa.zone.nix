@@ -1,8 +1,10 @@
-{ ... }:
+{ inputs, ... }:
 let
+  inherit (inputs.nixpkgs) lib;
   host = hostname: {
     PTR = [ "${hostname}.16.dapperepoging.nl." ];
   };
+  fwdConfig = import ./16.dapperepoging.nl.zone.nix { inherit inputs; };
 in
 {
   SOA = {
@@ -15,18 +17,15 @@ in
   NS = [
     "zeus.16.dapperepoging.nl."
   ];
-  subdomains."0.0.0.0.0.0.0.0.0.0.0.0".subdomains = {
-    "1.0.0.0" = host "cerberos";
-    "2.0.0.0" = host "olympos";
-    "4.0.0.0" = host "athena";
-    "5.0.0.0" = host "zeus";
-    "6.0.0.0" = host "hermes";
-    "7.0.0.0" = host "gameserver";
-    "8.0.0.0" = host "hera";
-    "9.0.0.0" = host "poseidon";
-    "0.1.0.0" = host "apollo";
-    "2.2.0.0" = host "olympos-ipmi";
-    "3.0.1.0" = host "chronos";
-    "5.2.1.0" = host "xenoi";
-  };
+  subdomains."0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0".subdomains =
+    lib.genAttrs'
+      (builtins.attrNames (
+        lib.filterAttrs (n: v: v ? AAAA && builtins.substring 0 2 n != "ns") fwdConfig.subdomains
+      ))
+      (
+        subdomain:
+        lib.nameValuePair (builtins.substring 0 7 (
+          inputs.dns.lib.mkIPv6ReverseRecord (builtins.elemAt fwdConfig.subdomains.${subdomain}.AAAA 0)
+        )) (host subdomain)
+      );
 }

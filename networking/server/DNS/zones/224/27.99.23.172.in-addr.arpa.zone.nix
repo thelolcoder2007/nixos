@@ -18,12 +18,16 @@ in
     "ns.nlgld.dn42."
   ];
   subdomains =
-    lib.genAttrs' (builtins.attrNames (lib.filterAttrs (_k: v: v ? A) fwdConfig.subdomains)) (
-      subdomain:
-      lib.nameValuePair (lib.last (
-        lib.splitString "." (builtins.elemAt fwdConfig.subdomains.${subdomain}.A 0)
-      )) (host subdomain)
-    )
+    lib.genAttrs'
+      (builtins.attrNames (
+        lib.filterAttrs (n: v: v ? A && builtins.substring 0 2 n != "ns") fwdConfig.subdomains
+      ))
+      (
+        subdomain:
+        lib.nameValuePair (lib.last (
+          lib.splitString "." (builtins.elemAt fwdConfig.subdomains.${subdomain}.A 0)
+        )) (host subdomain)
+      )
     // {
       "*" = host "dhcp.v4.connected-by";
     }; # All other hosts that I have not described

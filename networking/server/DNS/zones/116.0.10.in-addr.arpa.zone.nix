@@ -18,7 +18,10 @@ in
     "zeus.16.dapperepoging.nl."
   ];
   subdomains =
-    lib.genAttrs' (builtins.attrNames (lib.filterAttrs (_: v: v ? A) fwdConfig.subdomains))
+    lib.genAttrs'
+      (builtins.attrNames (
+        lib.filterAttrs (n: v: v ? A && builtins.substring 0 2 n != "ns") fwdConfig.subdomains
+      ))
       (
         subdomain:
         lib.nameValuePair (lib.last (
