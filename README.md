@@ -36,9 +36,9 @@
   - [x] Factorio
   - [x] Mindustry
   - [x] Minecraft
-  - [ ] OpenRCT2
+  - [x] OpenRCT2
   - [ ] OpenTTD
-  - [x] Satisfactory
-  - [ ] Rust
+  - [ ] Satisfactory
+  - [x] Rust
 - [ ] Decrease the amount of secrets Xenoi can read (it is a worrying amount)
 - [ ] Set up impermanence

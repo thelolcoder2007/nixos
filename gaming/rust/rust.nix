@@ -15,14 +15,10 @@ in
     servers.rustds = lib.recursiveUpdate presets.rust {
       enable = true;
       executableArgs = [
-        "-batchmode"
-        "-logfile"
+      	"-insecure"
         "+server.port 28015"
-        "+rcon.port 28016"
-        "+server.level Procedural Map"
         "+server.worldsize 4000"
         "+server.maxplayers 100"
-        "+server.hostname \"NixOS Rust Server\""
       ];
       ports = { };
       resources.memoryLimit = "8G";
@@ -39,13 +35,8 @@ in
   programs.nix-ld = {
     enable = lib.mkForce true;
     libraries = with pkgs; [
-      libc
-      libdecor
-      pango
-      cairo
-      glib
-      wayland
-      dbus
+    stdenv.cc.cc.lib zlib openssl curl icu libsodium
+    libdecor pango cairo glib wayland dbus
     ];
   };
 }

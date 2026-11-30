@@ -5,7 +5,7 @@ let
   parkFile = "${stateDir}/park.park";
 
   # Scenario used to seed park.park on first start (relative to game_path)
-  seedScenario = "${stateDir}/rct2/Scenarios/Forest Frontiers.SC6";
+  seedScenario = "${stateDir}/rct2/Scenarios/Build your own Six Flags Holland.SC6";
 
   configFile = pkgs.writeText "openrct2-config.ini" ''
     [general]
