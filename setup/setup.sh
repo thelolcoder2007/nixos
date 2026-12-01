@@ -10,6 +10,6 @@ git clone https://github.com/thelolcoder2007/nixos /mnt/etc/nixos/nixos
 sudo chmod 0755 /mnt/etc/nixos/nixos
 sudo chown thomas:users /mnt/etc/nixos/nixos
 echo "AGE pubkey:"
-nix-shell -p ssh-to-age,age "ssh-to-age -private-key -i /nix/persist/var/lib/sops-nix/key.txt | age-keygen -y"
+nix-shell -p ssh-to-age age --command "ssh-to-age -private-key -i /nix/persist/var/lib/sops-nix/key.txt | age-keygen -y"
 echo "GUIDS:"
 sudo blkid
