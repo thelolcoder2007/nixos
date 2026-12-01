@@ -62,8 +62,8 @@
             # Hera sees everything Zeus does (which is mostly sleeping with other women)
             # Therefore it is my monitoring server ~~and does the home-assistant stuff~~
             "hera" = {
-              guid_root = "0";
-              guid_boot = "0";
+              guid_root = "ab7bdd31-4dc4-4229-8084-d569e18c99cc";
+              guid_boot = "E118-A5D8";
               vmwareHost = true;
               qemuHost = false;
             };
