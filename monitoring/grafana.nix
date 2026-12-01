@@ -9,12 +9,10 @@
     ../base/sops.nix
     ../database/postgres.nix
   ];
-  sops.secrets =
-    lib.genAttrs [ "grafana_secret_key" "grafana_admin_password" ]
-      (_: {
-        owner = config.users.users.grafana.name;
-        restartUnits = [ "grafana.service" ];
-      });
+  sops.secrets = lib.genAttrs [ "grafana_secret_key" "grafana_admin_password" ] (_: {
+    owner = config.users.users.grafana.name;
+    restartUnits = [ "grafana.service" ];
+  });
   security.acme = {
     acceptTerms = true;
     defaults.email = "thomas.erents@gmail.com";

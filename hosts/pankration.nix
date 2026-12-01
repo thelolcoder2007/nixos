@@ -28,6 +28,7 @@ in
       ../gaming/openttd/openttd.nix
       ../gaming/rust/rust.nix
       ../gaming/satisfactory/satisfactory.nix
+      ../monitoring/alloy.nix
       ../monitoring/zabbix-agent.nix
       ../networking/client/resolv.conf.nix
       ../networking/client/ssh.nix

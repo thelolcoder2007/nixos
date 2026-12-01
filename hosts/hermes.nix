@@ -29,6 +29,7 @@ in
       ../matrix-irc/livekit.nix
       ../matrix-irc/maubot.nix
       ../matrix-irc/sable.nix
+      ../monitoring/alloy.nix
       ../monitoring/zabbix-agent.nix
       ../networking/client/resolv.conf.nix
       ../networking/client/ssh.nix
