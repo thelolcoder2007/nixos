@@ -1,3 +1,10 @@
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+
 let
   mainIface = "ens192";
 in
@@ -18,6 +25,10 @@ in
       };
     in
     [
+      (import ../monitoring/zabbix-proxy.nix {
+        serverAddr = "10.0.111.8";
+        inherit config lib pkgs;
+      })
       # keep-sorted start
       (import ../networking/client/static.nix { conf = staticConf; })
       ../base/base.nix
@@ -25,7 +36,6 @@ in
       ../monitoring/grafana.nix
       ../monitoring/loki.nix
       ../monitoring/zabbix-agent.nix
-      ../monitoring/zabbix-server.nix
       ../networking/client/resolv.conf.nix
       ../networking/client/ssh.nix
       ../networking/client/tailscale.nix

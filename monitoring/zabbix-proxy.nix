@@ -1,16 +1,14 @@
 {
   config,
-  inputs,
   lib,
   pkgs,
-  serverHost ? "hera",
+  serverAddr,
   ...
 }:
 
 let
   zabbixUsername = "zabbix";
 in
-assert (builtins.elem serverHost (builtins.attrNames inputs.self.nixosConfiguratons));
 {
   imports = [
     ../database/postgres.nix
@@ -22,7 +20,7 @@ assert (builtins.elem serverHost (builtins.attrNames inputs.self.nixosConfigurat
     zabbixWeb = {
       enable = true;
       frontend = "nginx";
-      hostname = config.networking.fqdnOrHostName;
+      hostname = "mon.${config.networking.domain}";
       database = {
         socket = "/var/run/postgresql/postgresql.sock";
         type = "pgsql";
@@ -31,7 +29,6 @@ assert (builtins.elem serverHost (builtins.attrNames inputs.self.nixosConfigurat
       };
       package = pkgs.zabbix74.web;
       nginx.virtualHost = {
-        default = true; # There should be no other NGINX virtualhosts on this host, otherwise monitoring is dependent on other hosts which should not be
         listen = lib.mkForce [
           {
             addr = "0.0.0.0";
@@ -44,14 +41,11 @@ assert (builtins.elem serverHost (builtins.attrNames inputs.self.nixosConfigurat
         ];
       };
     };
-    zabbixProxy.enable = true;
-    zabbixProxy.package = pkgs.zabbix74.proxy-pgsql;
-    server =
-      assert inputs.nixosConfiguration.${serverHost}.config.services.zabbixServer.enable; # Ensure Zabbix server is running on the host the proxy points towards
-      (builtins.elemAt
-        inputs.nixosConfiguration.${serverHost}.config.networking.interfaces.ens192.ipv4.addresses
-        0
-      ).address;
+    zabbixProxy = {
+      enable = true;
+      package = pkgs.zabbix74.proxy-pgsql;
+      server = serverAddr;
+    };
     postgresql = {
       ensureUsers = [
         {
@@ -64,5 +58,5 @@ assert (builtins.elem serverHost (builtins.attrNames inputs.self.nixosConfigurat
       ];
     };
   };
-  x.nginx.virtualHosts.${config.networking.fqdnOrHostName}.localAcmeHost = true;
+  x.nginx.virtualHosts.${config.services.zabbixWeb.hostname}.localAcmeHost = true;
 }

@@ -14,7 +14,7 @@
         getZabbixAddresses =
           host:
           let
-            isEnabled = host.config.services.zabbixServer.enable or host.config.services.zabbixProxy.enable;
+            isEnabled = host.config.services.zabbixServer.enable || host.config.services.zabbixProxy.enable;
 
             allInterfaceAddresses = builtins.concatMap (
               iface:
