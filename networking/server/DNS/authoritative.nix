@@ -30,7 +30,7 @@ let
   compiledDNSzones = lib.genAttrs conf.dnsZones (
     zone:
     pkgs.writeText "${zone}zone" (
-      lib.toString (lib.removeSuffix "." zone) (import ./zones/${zone}zone.nix { inherit inputs; })
+      lib.toString (lib.removeSuffix "." zone) (import ./zones/${zone}zone.nix { inherit inputs; inherit (config._module.args) mainIface; })
     )
   );
   named-conf-path = pkgs.writeText "named.conf" (

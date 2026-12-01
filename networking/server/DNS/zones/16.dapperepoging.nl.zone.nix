@@ -1,4 +1,4 @@
-{ inputs, ... }:
+{ inputs, mainIface, ... }:
 let
   host = ipv4Address: ipv6Address: {
     A = if ipv4Address != "" then [ (toString ipv4Address) ] else [ ];
@@ -43,8 +43,8 @@ in
       name:
       let
         ifaceConf =
-          if (inputs.self.nixosConfigurations.${name}.config.networking.interfaces ? ens192) then
-            inputs.self.nixosConfigurations.${name}.config.networking.interfaces.ens192
+          if (inputs.self.nixosConfigurations.${name}.config.networking.interfaces ? ${mainIface}) then
+            inputs.self.nixosConfigurations.${name}.config.networking.interfaces.${mainIface}
           else
             {
               ipv4.addresses = [ { address = ""; } ];

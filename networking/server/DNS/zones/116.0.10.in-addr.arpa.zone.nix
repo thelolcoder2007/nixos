@@ -1,10 +1,10 @@
-{ inputs, ... }:
+{ inputs, mainIface, ... }:
 let
   inherit (inputs.nixpkgs) lib;
   host = hostname: {
     PTR = [ "${hostname}.16.dapperepoging.nl." ];
   };
-  fwdConfig = import ./16.dapperepoging.nl.zone.nix { inherit inputs; };
+  fwdConfig = import ./16.dapperepoging.nl.zone.nix { inherit inputs mainIface; };
 in
 {
   SOA = {
