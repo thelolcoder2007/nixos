@@ -31,22 +31,24 @@
   };
   services.nginx = {
     upstreams."LOKI-UPSTREAM".servers = {
-      "127.0.0.1:${config.services.loki.configuration.server.http_listen_port}" = { };
-      "[::1]:${config.services.loki.configuration.server.http_listen_port}" = { };
+      "127.0.0.1:${toString config.services.loki.configuration.server.http_listen_port}" = { };
+      "[::1]:${toString config.services.loki.configuration.server.http_listen_port}" = { };
     };
     virtualHosts."loki.16.dapperepoging.nl" = {
       listen = [
         {
-          address = "0.0.0.0";
-          port = "3443";
+          addr = "0.0.0.0";
+          port = 3443;
+          ssl = true;
         }
         {
-          address = "[::]";
-          port = "3443";
+          addr = "[::]";
+          port = 3443;
+          ssl = true;
         }
       ];
       locations."/".proxyPass = "http://LOKI-UPSTREAM";
     };
   };
-  x.nginx.virtualHosts.localAcmeHost = true;
+  x.nginx.virtualHosts."loki.16.dapperepoging.nl".localAcmeHost = true;
 }
