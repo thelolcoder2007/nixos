@@ -27,7 +27,6 @@ in
       };
       package = pkgs.zabbix74.web;
       nginx.virtualHost = {
-        default = true; # There should be no other NGINX virtualhosts on this host, otherwise monitoring is dependent on other hosts which should not be
         listen = lib.mkForce [
           {
             addr = "0.0.0.0";
@@ -45,9 +44,7 @@ in
     zabbixServer = {
       enable = true;
       package = pkgs.zabbix74.server-pgsql;
-      settings = {
-        Timeout = 30;
-      };
+      settings.Timeout = 30;
     };
     postgresql = {
       ensureUsers = [
@@ -61,5 +58,5 @@ in
       ];
     };
   };
-  x.nginx.virtualHosts.${config.networking.fqdnOrHostName}.localAcmeHost = true;
+  x.nginx.virtualHosts.${config.services.zabbixWeb.hostname}.localAcmeHost = true;
 }

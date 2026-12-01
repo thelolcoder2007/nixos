@@ -131,8 +131,8 @@ in
         vhost:
         {
           http2 = true;
-          http3 = true;
-          http3_hq = true;
+          http3 = lib.mkDefault true;
+          http3_hq = lib.mkDefault true;
         }
         // lib.optionalAttrs (cfg.${vhost}.prodHost) {
           # enableACME = true;
@@ -140,7 +140,7 @@ in
         }
         // lib.optionalAttrs (cfg.${vhost}.localAcmeHost) {
           enableACME = lib.mkForce true;
-          forceSSL = lib.mkDefault true;
+          forceSSL = lib.mkForce true;
         }
         // lib.optionalAttrs (cfg.${vhost}.snakeoilHost) {
           forceSSL = lib.mkDefault true;

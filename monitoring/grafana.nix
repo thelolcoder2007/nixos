@@ -1,14 +1,20 @@
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  ...
+}:
 
 {
   imports = [
     ../base/sops.nix
     ../database/postgres.nix
   ];
-  sops.secrets = lib.genAttrs [ "grafana_secret_key" "grafana_admin_password" ] (_: {
-    owner = config.users.users.grafana.name;
-    restartUnits = [ "grafana.service" ];
-  });
+  sops.secrets =
+    lib.genAttrs [ "grafana_secret_key" "grafana_admin_password" ]
+      (_: {
+        owner = config.users.users.grafana.name;
+        restartUnits = [ "grafana.service" ];
+      });
   security.acme = {
     acceptTerms = true;
     defaults.email = "thomas.erents@gmail.com";
@@ -45,11 +51,11 @@
       };
       server = {
         domain = "grafana.16.dapperepoging.nl";
-        http_addr = "[::]";
+        http_addr = "0.0.0.0";
         protocol = "h2";
         enable_gzip = true;
-        cert_file = "/var/lib/acme/grafana.16.dapperepoging.nl/fullchain.pem";
-        cert_key = "/var/lib/acme/grafana.16.dapperepoging.nl/key.pem";
+        cert_file = "${config.security.acme.certs."grafana.16.dapperepoging.nl".directory}/fullchain.pem";
+        cert_key = "${config.security.acme.certs."grafana.16.dapperepoging.nl".directory}/key.pem";
       };
     };
   };
