@@ -8,6 +8,7 @@ ifdef XENOI
 else
 	nh os switch -u --commit-lock-file --target-host poseidon -H poseidon
 endif
+	nh os switch --target-host hera -H "hera"
 	nh os switch --target-host zeus -H "zeus"
 	${MAKE} push
 
@@ -16,6 +17,7 @@ pull push:
 ifdef XENOI
 	ssh xenoi "git -C /etc/nixos/nixos pull"
 endif
+	ssh hera "git -C /etc/nixos/nixos pull"
 	ssh poseidon "git -C /etc/nixos/nixos pull"
 	ssh zeus "git -C /etc/nixos/nixos pull"
 
