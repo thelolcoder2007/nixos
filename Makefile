@@ -4,21 +4,25 @@
 update:
 ifdef XENOI
 	nh os switch -u --commit-lock-file --target-host xenoi -H "xenoi"
-	nh os switch --target-host poseidon -H "poseidon"
-else
-	nh os switch -u --commit-lock-file --target-host poseidon -H poseidon
-endif
-	nh os switch --target-host hera -H "hera"
 	nh os switch --target-host zeus -H "zeus"
+else
+	nh os switch -u --commit-lock-file --target-host zeus -H zeus
+endif
+	nh os switch --target-host poseidon -H "poseidon"
+	nh os switch --target-host hera -H "hera"
 	${MAKE} push
 
 pull push:
 	git push
 ifdef XENOI
+	echo -n "Xenoi: "
 	ssh xenoi "git -C /etc/nixos/nixos pull"
 endif
+	echo -n "Hera: "
 	ssh hera "git -C /etc/nixos/nixos pull"
+	echo -n "Poseidon: "
 	ssh poseidon "git -C /etc/nixos/nixos pull"
+	echo -n "Zeus: "
 	ssh zeus "git -C /etc/nixos/nixos pull"
 
 build:
