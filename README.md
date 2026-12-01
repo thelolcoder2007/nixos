@@ -21,7 +21,7 @@
 - [x] Make sure the cert gets checked every couple days
 - [x] Add ACME server
 - [x] Make sure nixos hosts can receive certs from ACME server (`x.nginx.virtualHosts.<name>.localAcmeHost`)
-- [ ] Add centralized logging facility to Hera
+- [x] Add centralized logging facility to Hera
 - [ ] Make all logs point to Hera instead of local files
 - [ ] Set up pxeboot
 - [ ] My own ROA as part of Poseidon's closure
@@ -32,12 +32,12 @@
 - [ ] Add `nix-collect-garbage -d --except <the last derivation of these hosts>` makefile target
 - [ ] Make use of new lk-jwt-service options (matrix-irc/livekit.nix) (???)
 - [x] Make up a name for games server
-- [ ] Add games
+- [x] Add games
   - [x] Factorio
   - [x] Mindustry
   - [x] Minecraft
   - [x] OpenRCT2
-  - [ ] OpenTTD
+  - [x] OpenTTD
   - [x] Satisfactory
   - [x] Rust
 - [ ] Decrease the amount of secrets Xenoi can read (it is a worrying amount)

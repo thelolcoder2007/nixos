@@ -88,7 +88,7 @@ in
 
       # CNAMEs
       # keep-sorted start
-      grafana = cname "xenoi"; # TODO: Make this Hera when Xenoi is done testing
+      # grafana = cname "hera";
       mc = cname "pankration";
       ns = host "10.0.116.5" "2a07:54c1:4932:116::5";
       tftp = cname "zeus";
