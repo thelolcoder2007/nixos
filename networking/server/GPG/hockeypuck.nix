@@ -1,4 +1,9 @@
-{ lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 {
   imports = [
     ../../../database/postgres.nix
@@ -48,4 +53,19 @@
   ];
   x.nginx.virtualHosts."keys.nlgld.dn42".DN42Host = true;
   services.nginx.virtualHosts."keys.nlgld.dn42".locations."/".proxyPass = "http://[::1]:11371";
+  environment.etc."${lib.removePrefix "/etc/" config.services.alloy.configPath}/hockeypuck.alloy".text =
+    ''
+      local.file_match "hockeypuck" {
+        path_targets = [{
+          __path__ = "/var/log/hockeypuck/hockeypuck.log",
+          job      = "hockeypuck",
+          host     = "${config.networking.hostName}",
+        }]
+      }
+
+      loki.source.file "hockeypuck" {
+        targets    = local.file_match.hockeypuck.targets
+        forward_to = [loki.write.default.receiver]
+      }
+    '';
 }
