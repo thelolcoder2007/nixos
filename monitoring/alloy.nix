@@ -10,7 +10,12 @@
         labels     = { job = "systemd-journal", host = "${config.networking.hostName}" }
       }
       loki.write "default" {
-        endpoint { url = "https://loki.16.dapperepoging.nl:3443/loki/api/v1/push" }
+        endpoint {
+          url = "https://loki.16.dapperepoging.nl:3443/loki/api/v1/push"
+          tls_config {
+            ca_file = "${../base/dapperepoging.crt}"
+          }
+        }
       }
     '';
 }
