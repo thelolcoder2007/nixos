@@ -3,13 +3,13 @@
 
 update:
 ifdef XENOI
-	nh os switch -u --commit-lock-file --target-host xenoi -H "xenoi"
-	nh os switch --target-host zeus -H "zeus"
+	nh os switch -u --commit-lock-file --target-host xenoi -H "xenoi" -o result-xenoi
+	nh os switch --target-host zeus -H "zeus" -o result-zeus
 else
-	nh os switch -u --commit-lock-file --target-host zeus -H zeus
+	nh os switch -u --commit-lock-file --target-host zeus -H zeus -o result-zeus
 endif
-	nh os switch --target-host poseidon -H "poseidon"
-	nh os switch --target-host hera -H "hera"
+	nh os switch --target-host poseidon -H "poseidon" -o result-poseidon
+	nh os switch --target-host hera -H "hera" -o result-hera
 	${MAKE} push
 
 pull push:
@@ -27,13 +27,12 @@ endif
 
 build:
 	nix flake update --commit-lock-file
-	nh os build -H hera -d never
-	nh os build -H hermes -d never
-	nh os build -H pankration -d never
-	nh os build -H poseidon -d never
-	nh os build -H xenoi -d never
-	nh os build -H zeus -d never
-	rm result
+	nh os build -H hera -d never -o result-hera
+	nh os build -H hermes -d never -o result-hermes
+	nh os build -H pankration -d never -o result-pankration
+	nh os build -H poseidon -d never -o result-poseidon
+	nh os build -H xenoi -d never -o result-xenoi
+	nh os build -H zeus -d never -o result-zeus
 
 iso:
 	nix flake update --commit-lock-file
