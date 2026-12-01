@@ -18,7 +18,6 @@ in
       "+server.worldsize 4000"
       "+server.maxplayers 100"
     ];
-    ports = { };
     resources.memoryLimit = "8G";
   };
   networking.firewall.allowedTCPPorts = [

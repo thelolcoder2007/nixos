@@ -16,7 +16,6 @@ in
     ];
     beta = null; # Because for some fuckass reason steamcmd-servers wants me to run the beta version :(((
     # > beta = "experimental";
-    ports = { };
     resources.memoryLimit = "8G";
   };
 
