@@ -32,7 +32,10 @@
     };
   };
 
-  security.pki.certificateFiles = [ ./dapperepoging.crt ];
+  security.pki.certificateFiles = [
+    ./dapperepoging.crt
+    pkgs.dn42-cacert.src
+  ];
   programs = {
     nix-index-database.comma.enable = true;
     nix-index = {
