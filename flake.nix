@@ -2,14 +2,6 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     nixpkgs-small.url = "github:nixos/nixpkgs/nixos-unstable-small";
-    factoriomods = {
-      url = "path:/home/thomas/git/github/factorio-mods";
-      flake = false;
-    };
-    nix-index-database = {
-      url = "github:nix-community/nix-index-database";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
 
     bun2nix = {
       url = "github:nix-community/bun2nix";
@@ -20,11 +12,19 @@
       url = "github:kirelagin/dns.nix/pull/54/head"; # PR to get NAPTRs
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    factoriomods = {
+      url = "path:/home/thomas/git/github/factorio-mods";
+      flake = false;
+    };
     # Not implemented yet, have to do some other stuff first
     # impermanence = {
     #   url = "github:nix-community/impermanence";
     #   inputs.nixpkgs.follows = "nixpkgs";
     # };
+    nix-index-database = {
+      url = "github:nix-community/nix-index-database";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     sops-nix = {
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
