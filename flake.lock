@@ -134,11 +134,11 @@
     },
     "nixpkgs-small": {
       "locked": {
-        "lastModified": 1796177921,
-        "narHash": "sha256-kOB03+KUJ9xD8MdFee/OeGIrfhACwylN+1vQx8CAEvM=",
+        "lastModified": 1796207102,
+        "narHash": "sha256-MgmsYglv8+LHSk6Q5aUs1eMUFFhOxkhhJEjQOFEsYww=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "5aba7e250d379c6f9f9d0f4942d2b864a47ada9a",
+        "rev": "43844b09b2316c3e6c5949429378742b263e003d",
         "type": "github"
       },
       "original": {
@@ -146,6 +146,22 @@
         "ref": "nixos-unstable-small",
         "repo": "nixpkgs",
         "type": "github"
+      }
+    },
+    "registry": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796210224,
+        "narHash": "sha256-h45dbA7PzS0iDIMbW4TKfjj89f3hndTn2himNIpwmzQ=",
+        "ref": "refs/heads/master",
+        "rev": "97f893112cc7d8be6b226d1e279cbbda0e02743d",
+        "revCount": 17192,
+        "type": "git",
+        "url": "https://git.dn42.dev/dn42/registry"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://git.dn42.dev/dn42/registry"
       }
     },
     "root": {
@@ -156,6 +172,7 @@
         "nix-index-database": "nix-index-database",
         "nixpkgs": "nixpkgs",
         "nixpkgs-small": "nixpkgs-small",
+        "registry": "registry",
         "sops-nix": "sops-nix",
         "steamcmd-servers": "steamcmd-servers",
         "treefmt-nix": "treefmt-nix"
