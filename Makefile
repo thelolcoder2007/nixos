@@ -13,6 +13,7 @@ endif
 	${MAKE} push
 
 pull push:
+	echo -n "Local: "
 	git push
 ifdef XENOI
 	echo -n "Xenoi: "

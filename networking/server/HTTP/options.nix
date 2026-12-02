@@ -139,8 +139,8 @@ in
           # forceSSL = true;
         }
         // lib.optionalAttrs (cfg.${vhost}.localAcmeHost) {
-          enableACME = lib.mkForce true;
-          forceSSL = lib.mkForce true;
+          enableACME = true;
+          forceSSL = lib.mkDefault true;
         }
         // lib.optionalAttrs (cfg.${vhost}.snakeoilHost) {
           forceSSL = lib.mkDefault true;

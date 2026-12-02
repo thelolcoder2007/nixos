@@ -1,10 +1,4 @@
-{
-  config,
-  lib,
-  pkgs,
-  serverAddr,
-  ...
-}:
+{ pkgs, serverAddr, ... }:
 
 let
   zabbixUsername = "zabbix";
@@ -17,30 +11,6 @@ in
   ];
 
   services = {
-    zabbixWeb = {
-      enable = true;
-      frontend = "nginx";
-      hostname = "mon.${config.networking.domain}";
-      database = {
-        socket = "/var/run/postgresql/postgresql.sock";
-        type = "pgsql";
-        name = "zabbix";
-        user = zabbixUsername;
-      };
-      package = pkgs.zabbix74.web;
-      nginx.virtualHost = {
-        listen = lib.mkForce [
-          {
-            addr = "0.0.0.0";
-            port = 8080;
-          }
-          {
-            addr = "[::]";
-            port = 8080;
-          }
-        ];
-      };
-    };
     zabbixProxy = {
       enable = true;
       package = pkgs.zabbix74.proxy-pgsql;
@@ -58,5 +28,4 @@ in
       ];
     };
   };
-  x.nginx.virtualHosts.${config.services.zabbixWeb.hostname}.localAcmeHost = true;
 }
