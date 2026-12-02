@@ -65,7 +65,7 @@
       protocol bgp AS${peer.asnum}_v6 from dnpeers {
         ${lib.optionalString (peer ? optionalConfig) ''
           ipv4 {
-            ${peer.optionalConfig or ""}
+            ${peer.optionalConfig}
           };
           ipv6 {
             ${peer.optionalConfig}
