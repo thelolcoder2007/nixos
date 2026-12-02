@@ -74,6 +74,7 @@
       btop
       curl
       dig
+      dix
       fastfetch
       file
       gh

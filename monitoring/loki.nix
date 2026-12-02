@@ -38,6 +38,14 @@
       listen = [
         {
           addr = "0.0.0.0";
+          port = 80;
+        }
+        {
+          addr = "[::]";
+          port = 80;
+        }
+        {
+          addr = "0.0.0.0";
           port = 3443;
           ssl = true;
         }
