@@ -27,8 +27,8 @@ in
       };
       package = pkgs.zabbix74.web;
       nginx.virtualHost = {
-      onlySSL = true;
-      forceSSL = lib.mkForce false;
+        onlySSL = true;
+        forceSSL = lib.mkForce false;
         listen = lib.mkForce [
           {
             addr = "0.0.0.0";
