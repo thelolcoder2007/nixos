@@ -23,6 +23,14 @@
         "certs.16.dapperepoging.nl"
       ];
 
+      insecureAddress = ":9001";
+      crl = {
+        enabled = true;
+        generateOnRevoke = false;
+        cacheDuration = "1h";
+        idpUrl = "http://certs.16.dapperepoging.nl/1.0/crl";
+      };
+
       db = {
         type = "badgerv2";
         dataSource = "/var/lib/step-ca/db";
@@ -31,9 +39,9 @@
       authority = {
         disableIssuedAtCheck = false;
         claims = {
-          minTLSCertDuration = "24h";
-          maxTLSCertDuration = "2400h";
-          defaultTLSCertDuration = "2400h";
+          minTLSCertDuration = "5m";
+          maxTLSCertDuration = "168h";
+          defaultTLSCertDuration = "168h";
           disableRenew = false;
           allowRenewalAfterExpi = false;
         };
@@ -46,17 +54,34 @@
           allowWildcardNames = true;
         };
         enableSSHCA = false;
-        provisioners = [
-          {
-            # https://smallstep.com/docs/step-ca/provisioners/#example-3
-            type = "ACME";
-            name = "acme";
-            forceCN = true;
-            challenges = [
-              "http-01"
-            ];
-          }
-        ];
+        provisioners =
+          let
+            leafTpl = pkgs.writeText "leaf.tpl" ''
+              {
+                "subject": {{ toJson .Subject }},
+                "sans": {{ toJson .SANs }},
+                {{- if typeIs "*rsa.PublicKey" .Insecure.CR.PublicKey }}
+                "keyUsage": ["keyEncipherment", "digitalSignature"],
+                {{- else }}
+                "keyUsage": ["digitalSignature"],
+                {{- end }}
+                "extKeyUsage": ["serverAuth", "clientAuth"],
+                "crlDistributionPoints": ["http://certs.16.dapperepoging.nl:9001/1.0/crl"]
+              }
+            '';
+          in
+          [
+            {
+              # https://smallstep.com/docs/step-ca/provisioners/#example-3
+              type = "ACME";
+              name = "acme";
+              forceCN = true;
+              challenges = [
+                "http-01"
+              ];
+              options.x509.templateFile = "${leafTpl}";
+            }
+          ];
       };
       tls = {
         cipherSuites = [
@@ -75,4 +100,5 @@
     step-ca
     openssl
   ];
+  networking.firewall.allowedTCPPorts = [9001];
 }

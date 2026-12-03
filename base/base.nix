@@ -34,6 +34,7 @@
 
   security.pki.certificateFiles = [
     ./dapperepoging.crt
+    ./dapperepoging-new.crt
     pkgs.dn42-cacert.src
   ];
   programs = {

@@ -26,7 +26,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     registry = {
-      url = "git+https://git.dn42.dev/dn42/registry";
+      url = "git+ssh://git@git.dn42/dn42/registry";
       flake = false;
     };
     sops-nix = {
