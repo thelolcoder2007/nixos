@@ -134,11 +134,11 @@
     },
     "nixpkgs-small": {
       "locked": {
-        "lastModified": 1796264950,
-        "narHash": "sha256-ZIl62CtQ6yyZFHacZn0meaxq0eYzVEQpXAzKEY0oLeI=",
+        "lastModified": 1796294078,
+        "narHash": "sha256-5IgEvRSczvTqDjAjoFyZSVPS67GxWSTKrcBepJylzaw=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "af4257d3e8f9940fc70b355e246481ab2a92b141",
+        "rev": "106a27cc58e9502a6faeea413a0206a6d517c66b",
         "type": "github"
       },
       "original": {
@@ -151,11 +151,11 @@
     "registry": {
       "flake": false,
       "locked": {
-        "lastModified": 1796245827,
-        "narHash": "sha256-oR3C0egc4wmP8D5R3CJT9b2poh+xL6Hc6n5ZFlUowVk=",
+        "lastModified": 1796306336,
+        "narHash": "sha256-JaEmZh+ywOa8fVTpGNo0HJzoM+kNZ6zC/Jk4TsSWAK0=",
         "ref": "refs/heads/master",
-        "rev": "b232f6f944f783835bb60f159f95f2408b0ec357",
-        "revCount": 17194,
+        "rev": "bd69e146365c83205b5c28dd2161fccbc2b6484d",
+        "revCount": 17202,
         "type": "git",
         "url": "ssh://git@git.dn42/dn42/registry"
       },
@@ -185,11 +185,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796279534,
-        "narHash": "sha256-RQIgMGGJek6BsiLIS4ahsLx2agij1PQExO9lx7Fd76M=",
+        "lastModified": 1796303628,
+        "narHash": "sha256-iTiR9jR4eQz71CPCpaVSbSRzKqRfwcEDDriQ+GNHLio=",
         "owner": "Mic92",
         "repo": "sops-nix",
-        "rev": "3ff784e2712f4eb94d8f4525710008c73e050f2d",
+        "rev": "d797e27c9d03344ffafabb8552549441517b04df",
         "type": "github"
       },
       "original": {

@@ -45,5 +45,14 @@ iso:
 	nh os build-image --image-variant iso -H zeus -d never
 	rm result
 
+SOPS_FILES_YAML != find -type f -name "*.yml"
+SOPS_FILES_SOPS != find -type f -name "*.sops"
+SOPS_FILES := $(SOPS_FILES_YAML) $(SOPS_FILES_SOPS)
+
 sops:
-	sops updatekeys $$(find -type f -name "*.yml") $$(find -type f -name "*.sops")
+	sops updatekeys $(SOPS_FILES)
+
+sops-rotate:
+	for file in $(SOPS_FILES); do \
+		sops rotate -i $$file; \
+	done
