@@ -19,7 +19,7 @@ in
     age = {
       keyFile = "/nix/persist/var/lib/sops-nix/keys.txt";
       sshKeyPaths = lib.mkForce [
-        "/nix/persist/var/lib/sops-nix/key.txt"
+        # "/nix/persist/var/lib/sops-nix/key.txt"
       ];
     };
     gnupg.sshKeyPaths = lib.mkForce [ ];
