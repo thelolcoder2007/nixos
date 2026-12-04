@@ -1,4 +1,9 @@
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  mainIface,
+  ...
+}:
 let
   ipv4Blocks = lib.flatten (
     map (iface: config.networking.interfaces.${iface}.ipv4.addresses) (
@@ -36,6 +41,9 @@ let
   );
 in
 {
+  boot.kernel.sysctl = {
+    "net.ipv6.conf.${mainIface}.accept_ra" = "2";
+  };
   services.tailscale = {
     enable = true;
     disableTaildrop = true;

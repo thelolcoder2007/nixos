@@ -100,5 +100,5 @@
     step-ca
     openssl
   ];
-  networking.firewall.allowedTCPPorts = [9001];
+  networking.firewall.allowedTCPPorts = [ 9001 ];
 }
