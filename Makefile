@@ -28,22 +28,21 @@ endif
 
 build:
 	nix flake update --commit-lock-file
-	nh os build -H hera -d never -o result-hera
-	nh os build -H hermes -d never -o result-hermes
-	nh os build -H pankration -d never -o result-pankration
-	nh os build -H poseidon -d never -o result-poseidon
-	nh os build -H xenoi -d never -o result-xenoi
-	nh os build -H zeus -d never -o result-zeus
+	nh os build -H hera -d never -o ./results/result-hera
+	nh os build -H hermes -d never -o ./results/result-hermes
+	nh os build -H pankration -d never -o ./results/result-pankration
+	nh os build -H poseidon -d never -o ./results/result-poseidon
+	nh os build -H xenoi -d never -o ./results/result-xenoi
+	nh os build -H zeus -d never -o ./results/result-zeus
 
 iso:
 	nix flake update --commit-lock-file
-	nh os build-image --image-variant iso -H hera -d never
-	nh os build-image --image-variant iso -H hermes -d never
-	nh os build-image --image-variant iso -H pankration -d never
-	nh os build-image --image-variant iso -H poseidon -d never
-	nh os build-image --image-variant iso -H xenoi -d never
-	nh os build-image --image-variant iso -H zeus -d never
-	rm result
+	nh os build-image --image-variant iso -H hera -d never -o ./results/result-iso-hera
+	nh os build-image --image-variant iso -H hermes -d never -o ./results/result-iso-hermes
+	nh os build-image --image-variant iso -H pankration -d never -o ./results/result-iso-pankration
+	nh os build-image --image-variant iso -H poseidon -d never -o ./results/result-iso-poseidon
+	nh os build-image --image-variant iso -H xenoi -d never -o ./results/result-iso-xenoi
+	nh os build-image --image-variant iso -H zeus -d never -o ./results/result-iso-zeus
 
 SOPS_FILES_YAML != find -type f -name "*.yml"
 SOPS_FILES_SOPS != find -type f -name "*.sops"
