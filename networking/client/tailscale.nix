@@ -34,7 +34,7 @@ let
     )) [ "2a07:54c1:4932:111::/64" ])
     ++ (lib.optionals (lib.any (x: x) (
       map (ip: lib.hasPrefix "2a07:54c1:4932:116:" ip) ipv6Addresses
-    )) [ "2a07:54c1:4932:111::/64" ])
+    )) [ "2a07:54c1:4932:116::/64" ])
     ++ (lib.optionals (lib.any (x: x) (map (ip: lib.hasPrefix "fda7:54c1:4932:" ip) ipv6Addresses)) [
       "fd00::/8"
     ])
