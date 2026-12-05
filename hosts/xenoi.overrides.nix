@@ -2,7 +2,6 @@
 
 let
   ip_addr4 = "10.0.116.1";
-  ip_addr6_ll = "fe80::c1c0"; # fe80::cisco
 in
 {
   services.udev.extraRules = ''
@@ -35,7 +34,7 @@ in
       };
     };
     defaultGateway.address = lib.mkForce ip_addr4;
-    defaultGateway6.address = lib.mkForce ip_addr6_ll;
+    defaultGateway6.address = lib.mkForce "fe80::c1c0";
   };
   boot.initrd.systemd.emergencyAccess = true; # Because I fuck up sometimes
   imports = [

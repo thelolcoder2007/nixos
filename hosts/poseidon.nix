@@ -22,7 +22,10 @@ in
         ipv4Address = "10.0.116.9";
         ipv6Address = "2a07:54c1:4932:116::9";
         defaultGateway = "10.0.116.1";
-        defaultGateway6 = "fe80::c1c0";
+        defaultGateway6 = {
+          address = "fe80::c1c0";
+          interface = mainIface;
+        };
       };
 
       dn42Conf = {
