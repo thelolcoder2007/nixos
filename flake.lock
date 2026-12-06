@@ -103,11 +103,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796022594,
-        "narHash": "sha256-Qe8pt4CGwko+PM9q69RPUXo2SzxUH7IRA0hUMj6rzn4=",
+        "lastModified": 1796554698,
+        "narHash": "sha256-HD+gzu9E9NDrh3T5CaZiCwP5JRKhu3PpNLgGcw9EtDk=",
         "owner": "nix-community",
         "repo": "nix-index-database",
-        "rev": "dc814325a5da6712f1eaa5f99cfa5f9ce4aa3cb5",
+        "rev": "8b44a868d76dad6f757029e918541b3803a3539d",
         "type": "github"
       },
       "original": {
@@ -134,11 +134,11 @@
     },
     "nixpkgs-small": {
       "locked": {
-        "lastModified": 1796468388,
-        "narHash": "sha256-7JYwgWnlSSUCSsu+1Cz4ZPLRRdv07V3B17D4R09TTC4=",
+        "lastModified": 1796525482,
+        "narHash": "sha256-tBU01U4strQiZdyREKbHyNpVVuzfDZ3+eaUkja+A3mI=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "3bd1b9a1e018169eabe8a0ebc3954679b3abe76a",
+        "rev": "e155c0251757310b6e327168e99feb40543989e1",
         "type": "github"
       },
       "original": {
@@ -151,11 +151,11 @@
     "registry": {
       "flake": false,
       "locked": {
-        "lastModified": 1796357167,
-        "narHash": "sha256-9u8Pi7qvQ1LhHwgiSuw1A7L77E2/A0ryVRJ0a722iR0=",
+        "lastModified": 1796564984,
+        "narHash": "sha256-tzX53qwoyoHUq6WHxdqKWltaLtG1vN568sSOrCUVMa8=",
         "ref": "refs/heads/master",
-        "rev": "584f94c60abe9bb9f1afafe7ef9a6a6c91f2234c",
-        "revCount": 17204,
+        "rev": "dbb4e4c3036e60abc8fc506fd2067a91c0a3a1bb",
+        "revCount": 17216,
         "type": "git",
         "url": "ssh://git@git.dn42/dn42/registry"
       },
