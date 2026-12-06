@@ -25,7 +25,7 @@
 - [ ] Make all logs point to Hera instead of local files
 - [ ] Make nginx logging less ugly (see networking/server/HTTP/defaults.nix:60)
 - [ ] Set up pxeboot
-- [ ] My own ROA as part of Poseidon's closure
+- [x] My own ROA as part of Poseidon's closure
 - [x] Dynamically add DN42 advertisement to Tailscale
 - [x] Make reverse-DNS automatically set its records based on the respective forward DNS
   - [x] IPv4

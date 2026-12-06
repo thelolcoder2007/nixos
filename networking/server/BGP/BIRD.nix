@@ -1,4 +1,4 @@
-{ lib, pkgs, ... }:
+{ inputs, lib, pkgs, ... }:
 
 {
   # Make this Linux box a router plz
@@ -28,7 +28,7 @@
     ];
 
   networking.firewall.allowedTCPPorts = [ 179 ];
-  services.bird = {
+  services.bird = let roadrv = pkgs.callPackage ./ROA.nix { inherit (inputs) registry; }; in {
     enable = true;
     config = ''
       define OWNAS =       4242423842;
@@ -68,19 +68,17 @@
         ];
       }
 
-      roa4 table dn42_roa;
+      roa4 table dn42_roa_v4;
       roa6 table dn42_roa_v6;
 
-      protocol rpki roa_dn42 {
-        roa4 { table dn42_roa; };
-        roa6 { table dn42_roa_v6; };
-        remote 23.82.99.185; # NOTE: Move this to a DN42 address when this is all set up
-        port 8082;
-        refresh 600;
-        retry 300;
-        expire 7200;
+      protocol static roa_dn42_v4 {
+        roa4 { table dn42_roa_v4; };
+        include "${roadrv}/roa4.conf";
       }
-
+      protocol static roa_dn42_v6 {
+        roa6 { table dn42_roa_v6; };
+        include "${roadrv}/roa6.conf";
+      }
       function is_valid_network_v6() -> bool {
         return net ~ [
           fd00::/8{44,64} # ULA address space as per RFC 4193
@@ -147,7 +145,7 @@
               extended next hop on;
               import filter {
                 if is_valid_network() && !is_self_net() then {
-                  if (roa_check(dn42_roa, net, bgp_path.last) != ROA_VALID) then {
+                  if (roa_check(dn42_roa_v4, net, bgp_path.last) != ROA_VALID) then {
                     # Reject when unknown or invalid according to ROA
                     print "[dn42] ROA check failed for ", net, " ASN ", bgp_path.last;
                     reject;
