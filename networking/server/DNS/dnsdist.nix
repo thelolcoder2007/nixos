@@ -1,4 +1,10 @@
-{ inputs, ... }:
+{
+  config,
+  inputs,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
   services.dnsdist = {
@@ -6,10 +12,6 @@
     extraConfig =
       # Unfortunately this is handwork for now
       ''
-
-        setKey("i+LAm63+sOMEc1eycL8SIVQQcHuP7jbEf7BE3O3JHHE=")
-        controlSocket("127.0.0.1:5199")
-
         -- Listen addresses
         setLocal('0.0.0.0:53')
         addLocal('[::]:53')
@@ -96,10 +98,45 @@
 
         -- Redirect everything to the nothingtohide.nl DNS servers
         addAction(AllRule(), PoolAction("internet"))
+
+        -- Monitoring and management
+        local function readCredential(name)
+          local f = assert(io.open(os.getenv("CREDENTIALS_DIRECTORY") .. "/" .. name, "r"))
+          local v = f:read("*l")
+          f:close()
+          return v
+        end
+
+        webserver("127.0.0.1:8083")
+        setWebserverConfig({ apiKey = readCredential("apikey") })
+
+        controlSocket("127.0.0.1:5199")
+        setKey(readCredential("setkey"))
       '';
   };
+  sops.secrets = {
+    dnsdist-apikey = {
+      restartUnits = [ "dnsdist.service" ];
+    };
+    dnsdist-setkey = {
+      restartUnits = [ "dnsdist.service" ];
+    };
+  };
+
+  systemd.services.dnsdist.serviceConfig.LoadCredential = [
+    "apikey:${config.sops.secrets.dnsdist-apikey.path}"
+    "setkey:${config.sops.secrets.dnsdist-setkey.path}"
+  ];
+
+  services.zabbixAgent.settings.UserParameter = [
+    "pdns.dnsdist.metrics,curl -s -f -m 5 -H 'X-API-Key: $(${lib.getExe' pkgs.coreutils "cat"} ${config.sops.secrets.dnsdist-apikey.path})' 'http://127.0.0.1:8083/metrics'"
+  ];
+
   networking.firewall = {
     allowedTCPPorts = [ 53 ];
     allowedUDPPorts = [ 53 ];
   };
+  environment.systemPackages = with pkgs; [
+    dnstop
+  ];
 }
