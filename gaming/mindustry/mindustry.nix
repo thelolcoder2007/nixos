@@ -1,6 +1,6 @@
 {
   imports = [
-    ./options.nix
+    ./options/options.nix
   ];
   services.mindustry-server = {
     enable = true;
