@@ -66,7 +66,10 @@ in
       '';
     };
   config = lib.mkIf cfg.enable {
-    systemd.services.minecraft-server.preStart =
-      if cfg.declarative then lib.mkAfter "ln -sf ${opsFile} ops.json" else lib.mkDefault "";
+    systemd.services.minecraft-server = {
+      preStart = if cfg.declarative then lib.mkAfter "ln -sf ${opsFile} ops.json" else lib.mkDefault "";
+      StateDirectory = "minecraft-ds";
+      WorkingDirectory = lib.mkForce "/var/lib/minecraft-ds";
+    };
   };
 }

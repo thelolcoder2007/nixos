@@ -7,7 +7,6 @@
   services.minecraft-server = {
     enable = true;
     package = pkgs.minecraftServers.vanilla-26-3; # Force minecraft server version
-    dataDir = "/opt/mcserver_26.3";
     declarative = true;
     eula = true;
     openFirewall = true;
