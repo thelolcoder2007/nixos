@@ -66,7 +66,7 @@ in
       '';
     };
   config = lib.mkIf cfg.enable {
-    systemd.services.minecraft-server = {
+    systemd.services.minecraft-server.serviceConfig = {
       preStart = if cfg.declarative then lib.mkAfter "ln -sf ${opsFile} ops.json" else lib.mkDefault "";
       StateDirectory = "minecraft-ds";
       WorkingDirectory = lib.mkForce "/var/lib/minecraft-ds";
