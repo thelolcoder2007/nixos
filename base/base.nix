@@ -86,6 +86,7 @@
       kitty
       nano
       nh
+      nix-output-monitor
       nload
       pciutils
       screen
