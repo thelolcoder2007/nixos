@@ -1,11 +1,13 @@
 {
   config,
+  inputs,
   lib,
   interface ? "ens224",
   ipv4Config,
   ipv6Config ? {
     enabled = false;
   },
+  mainIface,
   ...
 }:
 {
@@ -19,11 +21,9 @@
       enable = true;
       settings = {
         inherit (ipv4Config) valid-lifetime rebind-timer renew-timer;
-        interfaces-config = {
-          interfaces = [
-            interface
-          ];
-        };
+        interfaces-config.interfaces = [
+          interface
+        ];
         lease-database = {
           name = "/var/lib/kea/dhcp4.leases";
           persist = true;
@@ -38,6 +38,28 @@
               }
             ];
             inherit (ipv4Config) subnet;
+            reservations =
+              lib.mapAttrsToList
+                (hostname: hw-address: {
+                  inherit hw-address;
+                  option-data = [
+                    {
+                      name = "tftp-server-name";
+                      code = 66;
+                      data = "tftp.16.dapperepoging.nl";
+                    }
+                    {
+                      name = "boot-file-name";
+                      code = 67;
+                      data = "/netboot-${hostname}.pxe";
+                    }
+                  ];
+                })
+                (
+                  lib.genAttrs (builtins.attrNames inputs.self.nixosConfigurations) (
+                    host: inputs.self.nixosConfigurations.${host}.config.networking.interfaces.${mainIface}.macAddress
+                  )
+                );
             option-data = [
               {
                 name = "domain-name-servers";
@@ -49,17 +71,16 @@
                 name = "domain-name";
                 data = config.networking.domain;
               }
-              # TODO: Make TFTP work
-              # {
-              #   name = "tftp-server-name";
-              #   code = 66;
-              #   data = "tftp.16.dapperepoging.nl";
-              # }
-              # {
-              #   name = "bootfile-name";
-              #   code = 67;
-              #   data = "/netboot.pxe";
-              # }
+              {
+                name = "tftp-server-name";
+                code = 66;
+                data = "tftp.16.dapperepoging.nl";
+              }
+              {
+                name = "boot-file-name";
+                code = 67;
+                data = "/netboot-generic.pxe";
+              }
             ]
             ++ (lib.optionals (ipv4Config ? routers) [
               {

@@ -6,6 +6,7 @@
     firewall.enable = true;
     nftables.enable = true;
     interfaces.${conf.iface} = {
+      inherit (conf) macAddress;
       ipv4 = {
         addresses = [
           {

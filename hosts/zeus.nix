@@ -26,9 +26,11 @@ in
           address = "fe80::c1c0";
           interface = mainIface;
         };
+        macAddress = "00:50:56:89:cd:e9";
       };
       staticDN42Conf = {
         iface = "ens224";
+        macAddress = "00:50:56:89:50:31";
         ipv4Address = "172.23.99.253";
         ipv4PrefixLength = 27;
         ipv6Address = "fda7:54c1:4932::253";
@@ -74,7 +76,8 @@ in
     [
       (import ../networking/server/BOOTPS/dhcp-server.nix {
         inherit (DHCPconf) ipv4Config ipv6Config;
-        inherit config lib;
+        inherit config inputs lib;
+        inherit mainIface;
         interface = "ens192";
       })
       (import ../networking/server/DNS/authoritative.nix {

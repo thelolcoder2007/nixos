@@ -8,6 +8,7 @@ in
   imports =
     let
       staticConf = {
+        macAddress = "00:00:00:00:00:00";
         hostName = "hermes";
         domain = "16.dapperepoging.nl";
         iface = mainIface;

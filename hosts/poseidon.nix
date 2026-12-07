@@ -26,6 +26,7 @@ in
           address = "fe80::c1c0";
           interface = mainIface;
         };
+        macAddress = "00:50:56:89:2b:9b";
       };
 
       dn42Conf = {
@@ -35,6 +36,7 @@ in
         ipv4Address = "172.23.99.254";
         ipv4PrefixLength = 27;
         ipv6Address = "fda7:54c1:4932::";
+        macAddress = "00:50:56:89:b7:ef";
       };
       peers = [
         {
@@ -141,7 +143,8 @@ in
       })
       (import ../networking/server/BOOTPS/dhcp-server.nix {
         inherit (DHCPconf) ipv4Config ipv6Config;
-        inherit config lib;
+        inherit config inputs lib;
+        inherit mainIface;
         interface = "ens224";
       })
       # keep-sorted start

@@ -11,6 +11,7 @@ in
   networking = {
     hostName = lib.mkForce "xenoi";
     interfaces.ens192 = lib.mkForce {
+      macAddress = "52:54:00:b1:03:62";
       ipv6.addresses = [
         {
           address = "2a07:54c1:4932:116::125";
