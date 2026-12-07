@@ -51,7 +51,7 @@
                     {
                       name = "boot-file-name";
                       code = 67;
-                      data = "/netboot-${hostname}.pxe";
+                      data = "tftp://tftp.16.dapperepoging.nl/netboot-${hostname}.pxe";
                     }
                   ];
                 })
@@ -79,7 +79,7 @@
               {
                 name = "boot-file-name";
                 code = 67;
-                data = "/netboot-generic.pxe";
+                data = "tftp://tftp.16.dapperepoging.nl/netboot-generic.pxe";
               }
             ]
             ++ (lib.optionals (ipv4Config ? routers) [
