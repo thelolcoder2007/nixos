@@ -13,6 +13,19 @@
 
 ## TODO
 
+- [ ] Rotate all secrets in preperation of full AGE-PQ
+- [ ] Make use of new livekit and lk-jwt-service options added upstream (matrix-irc/livekit.nix)
+- [ ] Make all logs point to Hera instead of local files
+  - [x] Hera
+  - [ ] Hermes
+  - [ ] Pankration
+  - [x] Poseidon
+  - [x] Zeus
+- [ ] Set up pxeboot (branch pxe-build)
+- [ ] Set up impermanence
+
+## DONE
+
 - [x] Make nginx work modularly without weird `(import ./bullshit.nix)` shennanigans
 - [x] Implement database/postgres.nix
 - [x] Implement networking/server/HTTP/defaults.nix
@@ -22,21 +35,13 @@
 - [x] Add ACME server
 - [x] Make sure nixos hosts can receive certs from ACME server (`x.nginx.virtualHosts.<name>.localAcmeHost`)
 - [x] Add centralized logging facility to Hera
-- [ ] Make all logs point to Hera instead of local files
-  - [x] Hera
-  - [ ] Hermes
-  - [ ] Pankration
-  - [x] Poseidon
-  - [x] Zeus
 - [x] Make nginx logging less ugly (see networking/server/HTTP/defaults.nix:60)
-- [ ] Set up pxeboot
 - [x] My own ROA as part of Poseidon's closure
 - [x] Dynamically add DN42 advertisement to Tailscale
 - [x] Make reverse-DNS automatically set its records based on the respective forward DNS
   - [x] IPv4
   - [x] IPv6
 - [x] Add `nix-collect-garbage -d --except <the last derivation of these hosts>` makefile target
-- [ ] Make use of new lk-jwt-service options (matrix-irc/livekit.nix) (???)
 - [x] Make up a name for games server
 - [x] Add games
   - [x] Factorio
@@ -46,5 +51,4 @@
   - [x] OpenTTD
   - [x] Satisfactory
   - [x] Rust
-- [ ] Decrease the amount of secrets Xenoi can read (it is a worrying amount)
-- [ ] Set up impermanence
+- [x] Decrease the amount of secrets Xenoi can read (it is a worrying amount)
