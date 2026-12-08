@@ -23,6 +23,11 @@
 - [x] Make sure nixos hosts can receive certs from ACME server (`x.nginx.virtualHosts.<name>.localAcmeHost`)
 - [x] Add centralized logging facility to Hera
 - [ ] Make all logs point to Hera instead of local files
+  - [x] Hera
+  - [ ] Hermes
+  - [ ] Pankration
+  - [x] Poseidon
+  - [x] Zeus
 - [x] Make nginx logging less ugly (see networking/server/HTTP/defaults.nix:60)
 - [ ] Set up pxeboot
 - [x] My own ROA as part of Poseidon's closure
