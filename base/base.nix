@@ -100,13 +100,7 @@
   };
 
   boot = {
-    loader.grub = {
-      # Use GRUB
-      enable = true;
-      device = "nodev"; # Boot EFI please
-      efiSupport = true;
-      efiInstallAsRemovable = true; # Just because this is easier to boot from on virtualized hosts
-    };
+    loader.grub.device = "nodev";
     kernelPackages = pkgs.linuxPackages_latest;
     kernel.sysctl."kernel.task_delayacct" = 1; # For iotop
   };
