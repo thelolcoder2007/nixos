@@ -1,0 +1,233 @@
+#!ipxe
+
+#console --picture boot-screens/splash.png
+set menu-timeout 5000
+
+:main_menu
+menu iPXE boot
+item --gap --           ------------------------- Operating systems ------------------------------
+item --key d debian	Debian: Select Debian netboot
+item --key a archlinux	ArchLinux: Select Archlinux netboot
+item --key n nixos NixOS: Select NixOS netboot
+item --gap --           ------------------------- Tools and utilities ----------------------------
+item --key b memtest	Memtest86+
+item         memtest86_plus_efi	memtest86_plus_efi
+item --key S efishell   shellx64
+item         netbootxyz netboot.xyz (UEFI)
+item         netbootxyzbios netboot.xyz (Legacy BIOS)
+item         netbootxyzbiosproblematicnics netboot.xyz (Legacy BIOS - Problematic NICs)
+item --gap --           ------------------------- Advanced options -------------------------------
+item --key s shell      Drop to shell
+item         config     Config menu
+item --key r reload     Reload menu
+item --key R reboot     Reboot
+set menu-timeout 0
+choose --timeout ${menu-timeout} --default reboot selected
+goto ${selected}
+
+:shell
+shell
+goto main_menu
+
+:config
+config
+goto main_menu
+
+:reboot
+reboot
+
+:reload
+chain ${filename}
+
+##############
+# OS options #
+##############
+
+# Debian full
+:debian_full
+:debian_full_menu
+
+menu SNT (Debian full images)
+item --key d debian_full_trixie Debian Trixie
+choose --default main_menu selected
+goto ${selected}
+
+:debian_full_trixie
+imgfetch --name debian_full_trixie.iso http://cdimage.debian.org/debian-cd/current/amd64/iso-dvd/debian-13.3.0-amd64-DVD-1.iso
+chain debian_full_trixie.iso
+goto main_menu
+
+# Debian
+
+:debian
+:debian_menu
+
+menu SNT (Debian boot)
+item --key d debian_trixie    Debian Trixie
+item --key d debian_bookworm    Debian Bookworm
+item --key d debian_bullseye	Debian Bullseye
+item --key d debian_buster	Debian Buster
+item --key d debian_stretch	Debian Stretch
+item --key d debian_jessie	Debian Jessie
+item --key d debian_wheezy	Debian Wheezy
+item --key d main_menu	Back to main menu
+choose --default main_menu selected
+goto ${selected}
+
+:debian_trixie
+set release trixie
+goto debian_generic
+
+:debian_bookworm
+set release bookworm
+goto debian_generic
+
+:debian_bullseye
+set release bullseye
+goto debian_generic
+
+:debian_buster
+set release buster
+goto debian_generic
+
+:debian_stretch
+set release stretch
+goto debian_generic
+
+:debian_jessie
+set release jessie
+goto debian_generic
+
+:debian_wheezy
+set release wheezy
+goto debian_generic
+
+:debian_generic
+sanboot http://kompot.snt/pub/os/linux/debian/dists/${release}/main/installer-amd64/current/images/netboot/mini.iso
+goto main_menu
+
+# CentOS
+
+:centos
+:centos_menu
+
+menu SNT (CentOS boot)
+item --key d centos_i386	Centos i386
+item --key d centos_amd64	Centos x86_64
+item --key d centos_cloud	Centos x86_64 cloudstack
+item --key d main_menu	Back to main menu
+choose --default main_menu selected
+goto ${selected}
+
+:centos_i386
+set centos_arch i386
+goto centos_generic
+
+:centos_amd64
+set centos_arch x86_64
+goto centos_generic
+
+:centos_generic
+initrd --name initrd.img centos/${centos_arch}/initrd.img
+chain centos/${centos_arch}/vmlinuz initrd=initrd.img ks=http://10.89.149.35/pxeconfig/centos_${arch}.cfg ksdevice=bootif
+
+:centos_cloud
+set centos_arch x86_64
+initrd --name initrd.img centos/${centos_arch}/initrd.img
+chain centos/${centos_arch}/vmlinuz initrd=initrd.img ks=http://10.89.149.35/pxeconfig/centos_${arch}_cloudstack.cfg ksdevice=bootif
+
+# AlmaLinux
+# Update command (in /srv/netboot/almalinux):
+# echo {8,9,10}/BaseOS/x86_64/os/images/pxeboot/{vmlinuz,initrd.img} | tr ' ' '\n' | xargs -I{} curl http://repo.almalinux.org/almalinux/{} -o {}
+
+:almalinux
+:almalinux_menu
+
+menu SNT (AlmaLinux boot)
+item --key d almalinux_8	AlmaLinux 8
+item --key d almalinux_9	AlmaLinux 9
+item --key d almalinux_10	AlmaLinux 10
+choose --default main_menu selected
+goto ${selected}
+
+:almalinux_8
+set version 8
+goto almalinux_generic
+
+:almalinux_9
+set version 9
+goto almalinux_generic
+
+:almalinux_10
+set version 10
+goto almalinux_generic
+
+:almalinux_generic
+set base_dir almalinux
+set arch x86_64
+set dir ${base_dir}/${version}/BaseOS/${arch}/os/images/pxeboot
+set repo_url http://repo.almalinux.org/almalinux/${version}/BaseOS/${arch}/os/
+
+initrd --name initrd.img ${dir}/initrd.img
+kernel ${dir}/vmlinuz initrd=initrd.img inst.repo=${repo_url} inst.text ksdevice=bootif quiet
+boot
+
+# ArchLinux
+
+:archlinux
+imgfetch --name arch.iso http://10.89.149.47/archlinux/archlinux-2018.01.01-x86_64.iso
+chain arch.iso
+#sanboot http://kompot.snt/pub/os/linux/archlinux/iso/latest/archlinux-2024.06.01-x86_64.iso
+#sanboot http://kompot.snt/pub/os/linux/archlinux/iso/latest/archlinux-x86_64.iso
+goto main_menu
+
+# Gentoo
+:gentoo
+imgfetch --name gentoo.iso http://10.89.149.47/gentoo/install-amd64-minimal-20180109T214501Z.iso
+chain gentoo.iso
+goto main_menu
+
+# Proxmox
+# :proxmox
+# imgfetch --name proxmox.iso http://10.89.149.47/proxmox.iso
+# chain proxmox.iso
+# goto main_menu
+#
+###########
+# memtest #
+###########
+:memtest
+chain tools/memtest86+.bin
+goto main_menu
+
+:memtest86_plus_efi
+chain tools/memtest86plus_efi.efi
+goto main_menu
+
+###############
+# efishellx64 #
+###############
+:efishell
+chain tools/shellx64.efi
+goto main_menu
+
+###############
+# netbootxyz  #
+###############
+:netbootxyz
+chain tools/netboot.xyz.efi
+goto main_menu
+
+###################
+# netbootxyzbios  #
+###################
+:netbootxyzbios
+chain tools/netboot.xyz.kpxe
+goto main_menu
+
+#################################
+# netbootxyzbiosproblematicnics #
+#################################
+:netbootxyzbiosproblematicnics
+chain tools/netboot.xyz-undionly.kpxe
+goto main_menu
