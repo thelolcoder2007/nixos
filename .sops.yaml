@@ -33,38 +33,44 @@ creation_rules:
       - age:
           - *thomas-pq
           - *hermes-pq
+
   - path_regex: ^secrets/hera.yml$
     key_groups:
       - age:
           - *thomas-pq
           - *hera-pq
-          - *xenoi-pq
+          # - *xenoi-pq
+
   - path_regex: ^secrets/hermes.yml$
     key_groups:
       - age:
           - *thomas-pq
           - *hermes-pq
-          - *xenoi-pq
+          # - *xenoi-pq
+
   - path_regex: ^secrets/pankration.yml$
     key_groups:
       - age:
           - *thomas-pq
           - *pankration-pq
           - *xenoi-pq
+
   - path_regex: ^secrets/poseidon.yml$
     key_groups:
       - age:
           - *thomas-pq
           - *poseidon-pq
-          - *xenoi-pq
+          # - *xenoi-pq
+
   - path_regex: ^secrets/xenoi.yml$
     key_groups:
       - age:
           - *thomas-pq
           - *xenoi-pq
+
   - path_regex: ^secrets/zeus.yml$
     key_groups:
       - age:
           - *thomas-pq
-          - *xenoi-pq
+          # - *xenoi-pq
           - *zeus-pq
