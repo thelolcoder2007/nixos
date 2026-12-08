@@ -15,7 +15,13 @@ let
         host:
         let
           sys = inputs.self.nixosConfigurations.${host}.extendModules {
-            modules = [ "${pkgs.path}/nixos/modules/installer/netboot/netboot-minimal.nix" ];
+            modules = [
+              "${pkgs.path}/nixos/modules/installer/netboot/netboot-minimal.nix"
+              {
+                boot.supportedFilesystems.zfs = lib.mkForce false;
+                users.users.root.hashedPassword = lib.mkForce null;
+              }
+            ];
           };
         in
         pkgs.symlinkJoin {
