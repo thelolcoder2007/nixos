@@ -23,7 +23,7 @@
 - [x] Make sure nixos hosts can receive certs from ACME server (`x.nginx.virtualHosts.<name>.localAcmeHost`)
 - [x] Add centralized logging facility to Hera
 - [ ] Make all logs point to Hera instead of local files
-- [ ] Make nginx logging less ugly (see networking/server/HTTP/defaults.nix:60)
+- [x] Make nginx logging less ugly (see networking/server/HTTP/defaults.nix:60)
 - [ ] Set up pxeboot
 - [x] My own ROA as part of Poseidon's closure
 - [x] Dynamically add DN42 advertisement to Tailscale

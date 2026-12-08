@@ -57,6 +57,5 @@
       forward_to = [loki.write.default.receiver]
     }
   '';
-  # I hate this and I want to do it differently. For now I just want it to work
-  systemd.services.nginx.serviceConfig.LogsDirectoryMode = lib.mkForce "0755";
+  users.groups.nginx.members = [ config.users.users.alloy.name ];
 }
