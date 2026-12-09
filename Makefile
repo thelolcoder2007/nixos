@@ -30,6 +30,31 @@ build: $(BUILD_TARGETS)
 $(BUILD_TARGETS): %-build: flake-update
 	nh os build -H $* -o ./results/result-$* -d never
 
+netboot:
+	nix flake update --commit-lock-file
+	nom build .#netboot-hera -o ./results/result-hera-netboot
+	nix copy --to ssh-ng://zeus ./results/result-hera-netboot --no-check-sigs
+	ssh zeus nix-store --realise "$$(readlink -f ./results/result-hera-netboot)" --add-root /srv/tftp/hera --indirect
+
+	nom build .#netboot-hermes -o ./results/result-hermes-netboot
+	nix copy --to ssh-ng://zeus ./results/result-hermes-netboot --no-check-sigs
+	ssh zeus nix-store --realise "$$(readlink -f ./results/result-hermes-netboot)" --add-root /srv/tftp/hermes --indirect
+
+	nom build .#netboot-pankration -o ./results/result-pankration-netboot
+	nix copy --to ssh-ng://zeus ./results/result-pankration-netboot --no-check-sigs
+	ssh zeus nix-store --realise "$$(readlink -f ./results/result-pankration-netboot)" --add-root /srv/tftp/pankration --indirect
+
+	nom build .#netboot-poseidon -o ./results/result-poseidon-netboot
+	nix copy --to ssh-ng://zeus ./results/result-poseidon-netboot --no-check-sigs
+	ssh zeus nix-store --realise "$$(readlink -f ./results/result-poseidon-netboot)" --add-root /srv/tftp/poseidon --indirect
+
+	nom build .#netboot-xenoi -o ./results/result-xenoi-netboot
+	nix copy --to ssh-ng://zeus ./results/result-xenoi-netboot --no-check-sigs
+	ssh zeus nix-store --realise "$$(readlink -f ./results/result-xenoi-netboot)" --add-root /srv/tftp/xenoi --indirect
+
+	nom build .#netboot-zeus -o ./results/result-zeus-netboot
+	nix copy --to ssh-ng://zeus ./results/result-zeus-netboot --no-check-sigs
+	ssh zeus nix-store --realise "$$(readlink -f ./results/result-zeus-netboot)" --add-root /srv/tftp/zeus --indirect
 
 SOPS_FILES_YAML != find -type f -name "*.yml"
 SOPS_FILES_SOPS != find -type f -name "*.sops"
