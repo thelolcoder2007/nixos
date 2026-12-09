@@ -27,10 +27,10 @@
         adminKeys = [ "E374815FC754462B1C343562FDC399DE8F7E200B" ];
         loglevel = "INFO";
         logfile = "/var/log/hockeypuck/hockeypuck.log";
-        indexTemplate = "${pkgs.hockeypuck-web}/share/templates/index.html.tmpl";
-        vindexTemplate = "${pkgs.hockeypuck-web}/share/templates/index.html.tmpl";
-        statsTemplate = "${pkgs.hockeypuck-web}/share/templates/stats.html.tmpl";
-        webroot = "${pkgs.hockeypuck-web}/share/webroot";
+        indexTemplate = "${pkgs.hockeypuck.web}/share/templates/index.html.tmpl";
+        vindexTemplate = "${pkgs.hockeypuck.web}/share/templates/index.html.tmpl";
+        statsTemplate = "${pkgs.hockeypuck.web}/share/templates/stats.html.tmpl";
+        webroot = "${pkgs.hockeypuck.web}/share/webroot";
 
         hkp = {
           bind = ":11371";
