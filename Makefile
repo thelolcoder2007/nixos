@@ -35,14 +35,31 @@ build:
 	nh os build -H xenoi -d never -o ./results/result-xenoi
 	nh os build -H zeus -d never -o ./results/result-zeus
 
-iso:
+netboot:
 	nix flake update --commit-lock-file
-	nh os build-image --image-variant iso -H hera -d never -o ./results/result-iso-hera
-	nh os build-image --image-variant iso -H hermes -d never -o ./results/result-iso-hermes
-	nh os build-image --image-variant iso -H pankration -d never -o ./results/result-iso-pankration
-	nh os build-image --image-variant iso -H poseidon -d never -o ./results/result-iso-poseidon
-	nh os build-image --image-variant iso -H xenoi -d never -o ./results/result-iso-xenoi
-	nh os build-image --image-variant iso -H zeus -d never -o ./results/result-iso-zeus
+	nom build .#netboot-hera -o ./results/result-hera-netboot
+	nix copy --to ssh-ng://zeus ./results/result-hera-netboot --no-check-sigs
+	ssh zeus nix-store --realise "$$(readlink -f ./results/result-hera-netboot)" --add-root /srv/tftp/hera --indirect
+
+	nom build .#netboot-hermes -o ./results/result-hermes-netboot
+	nix copy --to ssh-ng://zeus ./results/result-hermes-netboot --no-check-sigs
+	ssh zeus nix-store --realise "$$(readlink -f ./results/result-hermes-netboot)" --add-root /srv/tftp/hermes --indirect
+
+	nom build .#netboot-pankration -o ./results/result-pankration-netboot
+	nix copy --to ssh-ng://zeus ./results/result-pankration-netboot --no-check-sigs
+	ssh zeus nix-store --realise "$$(readlink -f ./results/result-pankration-netboot)" --add-root /srv/tftp/pankration --indirect
+
+	nom build .#netboot-poseidon -o ./results/result-poseidon-netboot
+	nix copy --to ssh-ng://zeus ./results/result-poseidon-netboot --no-check-sigs
+	ssh zeus nix-store --realise "$$(readlink -f ./results/result-poseidon-netboot)" --add-root /srv/tftp/poseidon --indirect
+
+	nom build .#netboot-xenoi -o ./results/result-xenoi-netboot
+	nix copy --to ssh-ng://zeus ./results/result-xenoi-netboot --no-check-sigs
+	ssh zeus nix-store --realise "$$(readlink -f ./results/result-xenoi-netboot)" --add-root /srv/tftp/xenoi --indirect
+
+	nom build .#netboot-zeus -o ./results/result-zeus-netboot
+	nix copy --to ssh-ng://zeus ./results/result-zeus-netboot --no-check-sigs
+	ssh zeus nix-store --realise "$$(readlink -f ./results/result-zeus-netboot)" --add-root /srv/tftp/zeus --indirect
 
 SOPS_FILES_YAML != find -type f -name "*.yml"
 SOPS_FILES_SOPS != find -type f -name "*.sops"

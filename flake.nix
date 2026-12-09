@@ -159,5 +159,31 @@
             };
           };
         };
+        packages.x86_64-linux =
+          let
+            pkgs = nixpkgs.legacyPackages.x86_64-linux;
+          in
+          nixpkgs.lib.mapAttrs' (
+            host: system:
+            let
+              sys = system.extendModules {
+                modules = [
+                  "${pkgs.path}/nixos/modules/installer/netboot/netboot-minimal.nix"
+                  { boot.supportedFilesystems.zfs = nixpkgs.lib.mkForce false; users.users.root.hashedPassword = null; }
+                ];
+              };
+            in
+            nixpkgs.lib.nameValuePair "netboot-${host}" (
+              pkgs.symlinkJoin {
+                name = "netboot-${host}";
+                paths = with sys.config.system.build; [
+                  netbootRamdisk
+                  kernel
+                  netbootIpxeScript
+                ];
+              }
+            )
+          ) self.nixosConfigurations;
     };
+
 }
