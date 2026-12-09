@@ -3,13 +3,13 @@
 
 update:
 ifdef XENOI
-	nh os switch -u --commit-lock-file --target-host xenoi -H "xenoi" -o ./results/result-xenoi
-	nh os switch --target-host zeus -H "zeus" -o ./results/result-zeus
+	nh os switch -u --commit-lock-file --target-host xenoi -H "xenoi" -o ./results/result-xenoi --use-substitutes
+	nh os switch --target-host zeus -H "zeus" -o ./results/result-zeus --use-substitutes
 else
-	nh os switch -u --commit-lock-file --target-host zeus -H zeus -o ./results/result-zeus
+	nh os switch -u --commit-lock-file --target-host zeus -H zeus -o ./results/result-zeus --use-substitutes
 endif
-	nh os switch --target-host poseidon -H "poseidon" -o ./results/result-poseidon
-	nh os switch --target-host hera -H "hera" -o ./results/result-hera
+	nh os switch --target-host poseidon -H "poseidon" -o ./results/result-poseidon --use-substitutes
+	nh os switch --target-host hera -H "hera" -o ./results/result-hera --use-substitutes
 	${MAKE} push
 
 pull push:
