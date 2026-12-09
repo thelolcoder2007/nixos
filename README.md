@@ -15,6 +15,7 @@
 
 - [ ] Rotate all secrets in preperation of full AGE-PQ
 - [ ] Make use of new livekit and lk-jwt-service options added upstream (matrix-irc/livekit.nix)
+- [ ] Make makefile more parametrized (things like foreach host, targets for every host, etc)
 - [ ] Make all logs point to Hera instead of local files
   - [x] Hera
   - [ ] Hermes
