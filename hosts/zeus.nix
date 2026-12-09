@@ -67,8 +67,7 @@ in
           dnsServers = "${
             (builtins.elemAt config.networking.interfaces.${mainIface}.ipv4.addresses 0).address
           }, ${(builtins.elemAt config.networking.interfaces.${mainIface}.ipv6.addresses 0).address}";
-          staticRoutes = "10.0.111.0/24 - 10.0.116.1";
-          routers = "10.0.116.1";
+          staticRoutes = "10.0.111.0/24 - 10.0.116.1, 0.0.0.0/0 - 10.0.116.1";
         };
         ipv6Config.enabled = false; # Don't RA on this subnet, Cerberos already does that
       };

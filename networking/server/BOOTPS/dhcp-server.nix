@@ -82,13 +82,6 @@
                 data = "netboot-generic.pxe";
               }
             ]
-            ++ (lib.optionals (ipv4Config ? routers) [
-              {
-                name = "routers";
-                code = 3;
-                data = ipv4Config.routers;
-              }
-            ])
             ++ (lib.optionals (ipv4Config ? staticRoutes) [
               {
                 name = "classless-static-route";
