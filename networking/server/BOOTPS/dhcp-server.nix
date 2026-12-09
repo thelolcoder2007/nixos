@@ -51,7 +51,7 @@
                     {
                       name = "boot-file-name";
                       code = 67;
-                      data = "netboot-${hostname}.pxe";
+                      data = "${hostname}/netboot.ipxe";
                     }
                   ];
                 })

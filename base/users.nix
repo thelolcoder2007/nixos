@@ -32,7 +32,10 @@
         ];
         hashedPasswordFile = config.sops.secrets."thomas_userpassword".path;
       };
-      root.hashedPasswordFile = config.sops.secrets."root_userpassword".path;
+      root = {
+        hashedPassword = lib.mkForce null;
+        hashedPasswordFile = config.sops.secrets."root_userpassword".path;
+      };
     };
   };
 }
