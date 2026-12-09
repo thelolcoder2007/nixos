@@ -70,10 +70,20 @@ in
           '';
         }
         {
+          asnum = "4242423914";
+          clearnetEndpoint = "de2.g-load.eu";
+          dn42Endpoint-LL = "ade0";
+          localPort = 51822;
+          name = "kioubit";
+          publickey = "LpjpvLJJLQ0ulZdKQdd/0mZdw4mMZqwvi6fc5CMJ5zg=";
+          remotePort = "20022";
+
+        }
+        {
           asnum = "4242423432";
           clearnetEndpoint = "ams1.dn42.s6v.net";
           dn42Endpoint-LL = "3432";
-          localPort = 51822;
+          localPort = 51826;
           name = "s6v";
           publickey = "YxZCD/u4kn1hkHTkj1yrxKv6gDK+noGDcmkD6v7eg08=";
           remotePort = "42074";
