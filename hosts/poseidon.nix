@@ -75,9 +75,8 @@ in
           dn42Endpoint-LL = "ade0";
           localPort = 51822;
           name = "kioubit";
-          publickey = "LpjpvLJJLQ0ulZdKQdd/0mZdw4mMZqwvi6fc5CMJ5zg=";
+          publickey = "B1xSG/XTJRLd+GrWDsB06BqnIq8Xud93YVh/LYYYtUY=";
           remotePort = "20022";
-
         }
         {
           asnum = "4242423432";
