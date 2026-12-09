@@ -26,8 +26,8 @@ let
     };
 
     fileSystems."/" = {
-      fsType = lib.mkForce "tmpfs";
-      device = lib.mkForce "none";
+      fsType = "tmpfs";
+      device = "none";
       neededForBoot = true;
     };
   };
