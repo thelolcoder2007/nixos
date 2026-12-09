@@ -3,13 +3,9 @@
     "bun2nix": {
       "inputs": {
         "flake-parts": "flake-parts",
-        "nixpkgs": [
-          "nixpkgs"
-        ],
+        "nixpkgs": ["nixpkgs"],
         "systems": "systems",
-        "treefmt-nix": [
-          "treefmt-nix"
-        ]
+        "treefmt-nix": ["treefmt-nix"]
       },
       "locked": {
         "lastModified": 1784665499,
@@ -28,9 +24,7 @@
     "dns": {
       "inputs": {
         "flake-utils": "flake-utils",
-        "nixpkgs": [
-          "nixpkgs"
-        ]
+        "nixpkgs": ["nixpkgs"]
       },
       "locked": {
         "lastModified": 1781854681,
@@ -62,10 +56,7 @@
     },
     "flake-parts": {
       "inputs": {
-        "nixpkgs-lib": [
-          "bun2nix",
-          "nixpkgs"
-        ]
+        "nixpkgs-lib": ["bun2nix", "nixpkgs"]
       },
       "locked": {
         "lastModified": 1782949081,
@@ -98,9 +89,7 @@
     },
     "nix-index-database": {
       "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
+        "nixpkgs": ["nixpkgs"]
       },
       "locked": {
         "lastModified": 1797756384,
@@ -163,9 +152,7 @@
     },
     "sops-nix": {
       "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
+        "nixpkgs": ["nixpkgs"]
       },
       "locked": {
         "lastModified": 1796704025,
@@ -183,9 +170,7 @@
     },
     "steamcmd-servers": {
       "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
+        "nixpkgs": ["nixpkgs"]
       },
       "locked": {
         "lastModified": 1789787626,
@@ -218,9 +203,7 @@
     },
     "treefmt-nix": {
       "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
+        "nixpkgs": ["nixpkgs"]
       },
       "locked": {
         "lastModified": 1796678579,
