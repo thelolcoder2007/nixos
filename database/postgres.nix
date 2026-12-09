@@ -35,7 +35,6 @@
     ];
     settings = {
       "Plugins.PostgreSQL.System.Path" = lib.getExe pkgs.zabbix74.plugins.postgresql;
-
       "Plugins.PostgreSQL.Sessions.postgres.Uri" = "tcp://localhost:5432";
       "Plugins.PostgreSQL.Sessions.postgres.User" = "zabbix";
       "Plugins.PostgreSQL.Sessions.postgres.Password" = "$(cat ${
