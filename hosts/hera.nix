@@ -25,7 +25,7 @@ in
           address = "fe80::c1c0";
           interface = mainIface;
         };
-        macAddress = "00:50:56:89:84:42";
+        macAddress = "00:50:56:89:15:f0"; # 84:42";
       };
     in
     [
