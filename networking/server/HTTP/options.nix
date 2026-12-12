@@ -103,13 +103,15 @@ in
           owner = config.users.users.nginx.name;
           group = config.users.groups.nginx.name;
           sopsFile = ./certs/private.key.sops;
-          format = "binary";
+          format = "yaml";
+          key = "data";
         };
         "acme_env" = lib.mkIf (builtins.any (vhost: vhost.prodHost) (builtins.attrValues cfg)) {
           owner = config.users.users.nginx.name;
           group = config.users.groups.nginx.name;
           sopsFile = ./certs/env-acme.sops;
-          format = "binary";
+          format = "yaml";
+          key = "data";
         };
       };
 
