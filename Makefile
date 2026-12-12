@@ -49,9 +49,9 @@ SOPS_FILES_SOPS != find -type f -name "*.sops"
 SOPS_FILES := $(SOPS_FILES_YAML) $(SOPS_FILES_SOPS)
 
 sops:
-	sops updatekeys $(SOPS_FILES)
+	sops updatekeys --input-type yaml $(SOPS_FILES)
 
 sops-rotate:
 	for file in $(SOPS_FILES); do \
-		sops rotate -i $$file; \
+		sops rotate --input-type yaml -i $$file; \
 	done
