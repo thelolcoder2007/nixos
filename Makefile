@@ -4,11 +4,10 @@
 update:
 ifdef XENOI
 	nh os switch -u --commit-lock-file --target-host xenoi -H "xenoi" -o ./results/result-xenoi --use-substitutes
-	nh os switch --target-host zeus -H "zeus" -o ./results/result-zeus --use-substitutes
+	nh os switch --target-host poseidon -H poseidon -o ./results/result-poseidon --use-substitutes
 else
-	nh os switch -u --commit-lock-file --target-host zeus -H zeus -o ./results/result-zeus --use-substitutes
+	nh os switch -u --commit-lock-file --target-host poseidon -H poseidon -o ./results/result-poseidon --use-substitutes
 endif
-	nh os switch --target-host poseidon -H "poseidon" -o ./results/result-poseidon --use-substitutes
 	nh os switch --target-host hera -H "hera" -o ./results/result-hera --use-substitutes
 	${MAKE} push
 
@@ -23,8 +22,8 @@ endif
 	ssh hera "git -C /etc/nixos/nixos pull"
 	echo -n "Poseidon: "
 	ssh poseidon "git -C /etc/nixos/nixos pull"
-	echo -n "Zeus: "
-	ssh zeus "git -C /etc/nixos/nixos pull"
+	# echo -n "Zeus: "
+	# ssh zeus "git -C /etc/nixos/nixos pull"
 
 build:
 	nix flake update --commit-lock-file

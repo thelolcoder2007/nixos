@@ -66,9 +66,7 @@
   };
 
   environment = {
-    variables = {
-      "NH_FLAKE" = "/etc/nixos/nixos";
-    };
+    variables."NH_FLAKE" = "/etc/nixos/nixos";
     systemPackages = with pkgs; [
       # keep-sorted start
       bat
