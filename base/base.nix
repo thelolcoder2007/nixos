@@ -7,6 +7,13 @@
 }:
 
 {
+  # This fixes some BS that makes generating an initrd fail.
+  # Thank you clanker
+  nixpkgs.overlays = [
+    (_final: prev: {
+      makeInitrdNG = args: prev.makeInitrdNG ({ symlinks = { }; } // args);
+    })
+  ];
   imports = [
     ./clamav.nix
     ./sops.nix
