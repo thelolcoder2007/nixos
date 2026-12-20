@@ -20,7 +20,7 @@
       group = "grafana";
       reloadServices = [ "grafana.service" ];
       server = "https://certs.16.dapperepoging.nl/acme/acme/directory";
-      listenHTTP = ":80";
+      webroot = "/var/lib/acme/acme-challenge";
     };
   };
   services.postgresql = {
@@ -55,6 +55,19 @@
         cert_file = "${config.security.acme.certs."grafana.16.dapperepoging.nl".directory}/fullchain.pem";
         cert_key = "${config.security.acme.certs."grafana.16.dapperepoging.nl".directory}/key.pem";
       };
+    };
+  };
+  # Make sure thet ACME can happen with `--nginx` and not with `--standalone`
+  services.nginx.virtualHosts."grafana.16.dapperepoging.nl".locations = {
+    "/" = {
+      return = "301 https://$host$request_uri:${toString config.services.grafana.settings.server.http_port}";
+    };
+    "^~ /.well-known/acme-challenge/" = {
+      root = "/var/lib/acme/acme-challenge";
+      extraConfig = ''
+        auth_basic off;
+        auth_request off;
+      '';
     };
   };
 }
