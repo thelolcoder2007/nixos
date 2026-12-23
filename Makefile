@@ -10,7 +10,7 @@ PULL_TARGETS := $(addsuffix -pull,$(UPDATE_HOSTS))
 update: $(UPDATE_TARGETS)
 
 $(UPDATE_TARGETS): %-update: flake-update
-	nh os switch -u --commit-lock-file --target-host $* -H $* -o ./results/result-$* --use-substitutes
+	nh os switch --target-host $* -H $* -o ./results/result-$* --use-substitutes
 
 
 pull: $(PULL_TARGETS)
