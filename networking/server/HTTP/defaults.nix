@@ -24,6 +24,13 @@
         deny all;
       '';
     };
+    checkConfig.skips = [
+      "version_disclosure"
+      "default_server_flag"
+      "try_files_is_evil_too"
+      "proxy_buffering_off"
+      "ssl_ecdh_curve"
+    ];
   };
   networking.firewall.allowedTCPPorts =
     let
