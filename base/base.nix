@@ -7,6 +7,19 @@
 }:
 
 {
+  nixpkgs.overlays = [
+    (_: _: {
+      gnustep-base = pkgs.callPackage ./gnustep-base.nix { };
+    })
+    (final: prev: {
+      openttd-nml = prev.openttd-nml.overrideAttrs (old: {
+        postPatch = (old.postPatch or "") + ''
+          substituteInPlace setup.py --replace-fail 'name="nml"' 'name="openttd-nml"'
+          substituteInPlace setup.py --replace-fail 'version=NML_VERSION' 'version="${final.openttd-nml.version}"'
+        '';
+      });
+    })
+  ];
   imports = [
     ./clamav.nix
     ./sops.nix
