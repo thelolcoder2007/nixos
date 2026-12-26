@@ -24,13 +24,13 @@ let
 in
 bun2nix.mkDerivation (finalAttrs: {
   pname = "vert-sh";
-  version = "0-unstable-2026-11-27";
+  version = "0-unstable-2026-12-26";
 
   src = fetchFromGitHub {
     owner = "vert-sh";
     repo = "vert";
-    rev = "5f014fb6fc9fadf17ac226741dd25058a6092c96";
-    hash = "sha256-z88VVrZz8NeyzFiVTh2sk8nyKZw+MZ1nRPIOMjExv1g=";
+    rev = "057532724cbc0756448a7b87bbbab56549a4961d";
+    hash = "sha256-N/fj1YeLjVbXG54JpG3hKHC8eq10nHzF4TMUotAtFUs=";
   };
 
   packageJson = "${finalAttrs.src}/package.json";
