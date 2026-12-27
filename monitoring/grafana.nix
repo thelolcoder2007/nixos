@@ -70,4 +70,20 @@
       '';
     };
   };
+  users.groups.grafana.members = with config.users.users; [ alloy.name ];
+  environment.etc."${lib.removePrefix "/etc/" config.services.alloy.configPath}/grafana.alloy".text =
+    ''
+      local.file_match "grafana" {
+        path_targets = [{
+          __path__ = "/var/lib/grafana/data/log/grafana.log",
+          job      = "grafana-logging",
+          host     = "${config.networking.hostName}",
+        }]
+      }
+
+      loki.source.file "grafana" {
+        targets    = local.file_match.grafana.targets
+        forward_to = [loki.write.default.receiver]
+      }
+    '';
 }

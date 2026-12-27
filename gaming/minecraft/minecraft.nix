@@ -1,4 +1,9 @@
-{ pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
   imports = [
@@ -52,4 +57,42 @@
       # keep-sorted end
     };
   };
+  users.groups.minecraft.members = with config.users.users; [
+    minecraft.name
+    alloy.name
+  ];
+
+  environment.etc."${lib.removePrefix "/etc/" config.services.alloy.configPath}/minecraft.alloy".text =
+    ''
+      local.file_match "minecraft" {
+        path_targets = [{
+          __path__ = "/var/lib/minecraft-ds/logs/latest.log",
+          job      = "minecraft",
+          host     = "${config.networking.hostName}",
+        }]
+      }
+
+      loki.source.file "minecraft" {
+        targets    = local.file_match.minecraft.targets
+        forward_to = [loki.process.minecraft.receiver]
+      }
+
+      loki.process "minecraft" {
+        // glue stack traces onto the line that caused them
+        stage.multiline {
+          firstline     = `^\[[^\]]*\d{2}:\d{2}:\d{2}`
+          max_wait_time = "3s"
+        }
+
+        stage.regex {
+          expression = `^\[[^\]]+\] \[[^\]]*/(?P<level>[A-Z]+)\]`
+        }
+
+        stage.labels {
+          values = { level = "" }
+        }
+
+        forward_to = [loki.write.default.receiver]
+      }
+    '';
 }

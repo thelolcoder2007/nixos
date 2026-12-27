@@ -8,9 +8,9 @@
 
 {
   nixpkgs.overlays = [
-    (_: _: {
-      gnustep-base = pkgs.callPackage ./gnustep-base.nix { };
-    })
+    # (_: _: {
+    #   gnustep-base = pkgs.callPackage ./gnustep-base.nix { };
+    # })
     (final: prev: {
       openttd-nml = prev.openttd-nml.overrideAttrs (old: {
         postPatch = (old.postPatch or "") + ''

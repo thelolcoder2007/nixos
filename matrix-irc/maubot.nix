@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, lib, ... }:
 
 {
   nixpkgs.config.permittedInsecurePackages = [
@@ -42,4 +42,22 @@
     };
   };
   x.nginx.virtualHosts."maubot.16.dapperepoging.nl".snakeoilHost = true;
+
+  users.groups.maubot.members = with config.users.users; [ alloy.name ];
+  environment.etc."${lib.removePrefix "/etc/" config.services.alloy.configPath}/maubot.alloy".text =
+    ''
+      local.file_match "maubot" {
+        path_targets = [{
+          __path__ = "/var/lib/maubot/maubot.log",
+          job      = "maubot",
+          host     = "${config.networking.hostName}",
+        }]
+      }
+
+      loki.source.file "maubot" {
+        targets    = local.file_match.maubot.targets
+        forward_to = [loki.write.default.receiver]
+      }
+    '';
+
 }

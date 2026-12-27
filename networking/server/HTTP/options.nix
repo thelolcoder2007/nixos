@@ -118,12 +118,9 @@ in
       security.acme = {
         acceptTerms = builtins.any (vhost: vhost.prodHost || vhost.localAcmeHost) (builtins.attrValues cfg);
         defaults = lib.mkIf (builtins.any (vhost: vhost.prodHost) (builtins.attrValues cfg)) {
-          acceptTerms = true;
-          defaults = {
-            email = "thomas.erents@gmail.com";
-            server = "https://acme-api.actalis.com/acme/directory";
-            environmentFile = config.sops.secrets."acme_env".path;
-          };
+          email = "thomas.erents@gmail.com";
+          server = "https://acme-api.actalis.com/acme/directory";
+          environmentFile = config.sops.secrets."acme_env".path;
         };
         certs = lib.genAttrs (builtins.attrNames (lib.filterAttrs (_: v: v.localAcmeHost) cfg)) (_: {
           server = "https://certs.16.dapperepoging.nl/acme/acme/directory";

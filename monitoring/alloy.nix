@@ -18,7 +18,7 @@
     };
   };
 
-  environment.etc."${lib.removePrefix "/etc/" config.services.alloy.configPath}/config.alloy".text =
+  environment.etc."${lib.removePrefix "/etc/" config.services.alloy.configPath}/00-config.alloy".text =
     ''
       loki.source.journal "journal" {
         forward_to = [loki.write.default.receiver]
@@ -28,7 +28,7 @@
         endpoint {
           url = "https://loki.16.dapperepoging.nl:3443/loki/api/v1/push"
           tls_config {
-            ca_file = "${../base/dapperepoging.crt}"
+            ca_file = "${../base/dapperepoging-new.crt}"
           }
         }
       }

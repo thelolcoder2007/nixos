@@ -1,4 +1,9 @@
-{ lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   port = 11753;
   stateDir = "/var/lib/openrct2";
@@ -62,8 +67,9 @@ in
 
       DynamicUser = true;
       StateDirectory = lib.last (lib.split "/" stateDir);
-      StateDirectoryMode = "0700";
-      UMask = "0077";
+      # Allow world-readable logs
+      StateDirectoryMode = "0755";
+      UMask = "0033";
 
       # Hardening
       NoNewPrivileges = true;
@@ -102,4 +108,32 @@ in
   };
 
   networking.firewall.allowedTCPPorts = [ port ];
+
+  environment.etc."${lib.removePrefix "/etc/" config.services.alloy.configPath}/openrct2.alloy".text =
+    ''
+      local.file_match "openrct2-server" {
+        path_targets = [{
+          __path__ = "/var/lib/private/openrct2/serverLogs/*/*.txt",
+          job      = "openrct2-server",
+          host     = "${config.networking.hostName}",
+        }]
+      }
+
+      loki.source.file "openrct2-server" {
+        targets    = local.file_match.openrct2-server.targets
+        forward_to = [loki.write.default.receiver]
+      }
+      local.file_match "openrct2-chats" {
+        path_targets = [{
+          __path__ = "/var/lib/private/openrct2/chatLogs/*.txt",
+          job      = "openrct2-chats",
+          host     = "${config.networking.hostName}",
+        }]
+      }
+
+      loki.source.file "openrct2-chats" {
+        targets    = local.file_match.openrct2-chats.targets
+        forward_to = [loki.write.default.receiver]
+      }
+    '';
 }

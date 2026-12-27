@@ -15,13 +15,8 @@
 
 - [ ] Rotate all secrets in preperation of full AGE-PQ
 - [ ] Make use of new livekit and lk-jwt-service options added upstream (matrix-irc/livekit.nix)
-- [ ] Make makefile more parametrized (things like foreach host, targets for every host, etc)
-- [ ] Make all logs point to Hera instead of local files
-  - [x] Hera
-  - [ ] Hermes
-  - [ ] Pankration
-  - [x] Poseidon
-  - [x] Zeus
+- [ ] Logging: Make users for every service so all logs are not world-readable but only readable by Alloy
+- [ ] Make Alloy logging module
 - [ ] Set up pxeboot (branch pxe-build)
 - [ ] Set up impermanence
 
@@ -53,3 +48,10 @@
   - [x] Satisfactory
   - [x] Rust
 - [x] Decrease the amount of secrets Xenoi can read (it is a worrying amount)
+- [x] Make makefile more parametrized (things like foreach host, targets for every host, etc)
+- [x] Make all logs point to Hera instead of local files
+  - [x] Hera
+  - [x] Hermes
+  - [x] Pankration
+  - [x] Poseidon
+  - [x] Zeus

@@ -60,7 +60,7 @@
 
       nixosConfigurations =
         let
-          emulatedHost = "pankration";
+          emulatedHost = "hermes";
           inherit (nixpkgs) lib;
           hosts = {
             # Hera sees everything Zeus does (which is mostly sleeping with other women)

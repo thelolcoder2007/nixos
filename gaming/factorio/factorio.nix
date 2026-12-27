@@ -1,4 +1,5 @@
 {
+  config,
   inputs,
   lib,
   pkgs,
@@ -48,4 +49,23 @@
     requireUserVerification = true;
   };
   nixpkgs.config.allowUnfree = true;
+  systemd.services.factorio.serviceConfig = {
+    StateDirectoryMode = "0755";
+    UMask = lib.mkForce "0003";
+  }; # Allow world-read for log tailing
+  environment.etc."${lib.removePrefix "/etc/" config.services.alloy.configPath}/factorio.alloy".text =
+    ''
+      local.file_match "factorio" {
+        path_targets = [{
+          __path__ = "/var/lib/private/factorio/factorio-current.log",
+          job      = "factorio",
+          host     = "${config.networking.hostName}",
+        }]
+      }
+
+      loki.source.file "factorio" {
+        targets    = local.file_match.factorio.targets
+        forward_to = [loki.write.default.receiver]
+      }
+    '';
 }
