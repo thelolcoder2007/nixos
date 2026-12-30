@@ -118,11 +118,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1798528544,
-        "narHash": "sha256-gpuCaCHqf+qWqAN6APu+rZEfm7PD2ismHMpiJYvAKuY=",
+        "lastModified": 1798613536,
+        "narHash": "sha256-rI7bDbY2rfK1YowuoHYtnbwXe7WD2nwa+HBCUgoArbw=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "519e22a7b13385341562744430ba2ea525ce4237",
+        "rev": "c844c734907996d0ba3628f9b4815934b41e6248",
         "type": "github"
       },
       "original": {
@@ -135,11 +135,11 @@
     "registry": {
       "flake": false,
       "locked": {
-        "lastModified": 1798547636,
-        "narHash": "sha256-hFC9Mx06nHl0h/vnelUQs6zvcWkkeNRaPQuegd28x8s=",
+        "lastModified": 1798634866,
+        "narHash": "sha256-M0uUks5RRqPLISLLu3OdClCUEMFBchoKrgm0OXKz5U0=",
         "ref": "refs/heads/master",
-        "rev": "4d61804c5a9d498a2702a35889e0000e2d3f590d",
-        "revCount": 17495,
+        "rev": "0bd19cd6ed2c3f83693c474c0fdf68b203260243",
+        "revCount": 17501,
         "type": "git",
         "url": "ssh://git@git.dn42/dn42/registry"
       },
@@ -223,11 +223,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796678579,
-        "narHash": "sha256-2Q/NnIZQfZPvRPTXRUA0+3CCPJ8MvgqtYmSM3Q+wz0s=",
+        "lastModified": 1798583734,
+        "narHash": "sha256-/fq1kkwCDiBaVTppsQ7Ql3ksjweIrF8PG2Phs+OlS7c=",
         "owner": "numtide",
         "repo": "treefmt-nix",
-        "rev": "a6b1779a5e91ce6f4533c1dba3317c5f2d71510a",
+        "rev": "92832c14a6cf82a569141f2b3399acf114c16d33",
         "type": "github"
       },
       "original": {
