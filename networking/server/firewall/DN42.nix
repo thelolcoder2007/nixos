@@ -1,7 +1,6 @@
 {
   config,
   peers,
-  mainIface,
   ...
 }:
 
@@ -12,7 +11,7 @@
   networking = {
     firewall = {
       trustedInterfaces = [
-        mainIface
+        "ens192"
         "ens224"
       ];
       extraInputRules = builtins.concatStringsSep "\n" (
