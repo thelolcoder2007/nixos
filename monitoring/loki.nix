@@ -42,14 +42,6 @@
       listen = [
         {
           addr = "0.0.0.0";
-          port = 80;
-        }
-        {
-          addr = "[::]";
-          port = 80;
-        }
-        {
-          addr = "0.0.0.0";
           port = 3443;
           ssl = true;
         }
@@ -63,4 +55,8 @@
     };
   };
   x.nginx.virtualHosts."loki.16.dapperepoging.nl".localAcmeHost = true;
+  networking.firewall.allowedTCPPorts = [
+    config.services.loki.configuration.server.http_listen_port
+    (builtins.elemAt config.services.nginx.virtualHosts."loki.16.dapperepoging.nl".listen 0).port
+  ];
 }

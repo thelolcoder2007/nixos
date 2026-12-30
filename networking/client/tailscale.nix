@@ -41,9 +41,9 @@ let
   );
 in
 {
-  boot.kernel.sysctl = {
-    "net.ipv6.conf.${mainIface}.accept_ra" = "2";
-  };
+
+  boot.kernel.sysctl."net.ipv6.conf.${mainIface}.accept_ra" = "2";
+
   services.tailscale = {
     enable = true;
     disableTaildrop = true;
@@ -63,6 +63,6 @@ in
   };
 
   systemd.services.tailscaled.serviceConfig.Environment = [
-    "TS_DEBUG_FIREWALL_MODE=nftables"
+    "TS_DEBUG_FIREWALL_MODE=nftables" # I believe you're not allowed to do this in production, but I do more things that I should not do in prod so idc
   ];
 }

@@ -14,9 +14,13 @@
 ## TODO
 
 - [ ] Rotate all secrets in preperation of full AGE-PQ
-- [ ] Make use of new livekit and lk-jwt-service options added upstream (matrix-irc/livekit.nix)
+- [ ] Think about all `prodHost`-enabled nginx virtualHosts (since the reverse-proxy host is not within this flake)
+- [ ] Good look to all Matrix options
+  - [ ] Continuwuity
+  - [ ] Element-call and Livekit setup
+  - [ ] Matrix clients
 - [ ] Logging: Make users for every service so all logs are not world-readable but only readable by Alloy
-- [ ] Make Alloy logging module
+- [ ] Set up SSH CA
 - [ ] Set up pxeboot (branch pxe-build)
 - [ ] Set up impermanence
 
@@ -55,3 +59,4 @@
   - [x] Pankration
   - [x] Poseidon
   - [x] Zeus
+- [x] Make Alloy logging module

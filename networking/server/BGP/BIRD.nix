@@ -20,8 +20,8 @@
 
   services.zabbixAgent.settings.UserParameter =
     let
-      v4_param_routes = pkgs.writeShellScript "v4_0207.sh" "${lib.getExe' pkgs.iproute2 "ip"} -4 r | grep \"$1\" | wc -l";
-      v6_param_routes = pkgs.writeShellScript "v6_0207.sh" "${lib.getExe' pkgs.iproute2 "ip"} -6 r | grep \"$1\" | wc -l";
+      v4_param_routes = pkgs.writeShellScript "v4_route_asnum.sh" "${lib.getExe' pkgs.iproute2 "ip"} -4 r | grep \"$1\" | wc -l";
+      v6_param_routes = pkgs.writeShellScript "v6_route_asnum.sh" "${lib.getExe' pkgs.iproute2 "ip"} -6 r | grep \"$1\" | wc -l";
       v4_routes = pkgs.writeShellScript "v4_routes.sh" "${lib.getExe' pkgs.iproute2 "ip"} -4 r | wc -l";
       v6_routes = pkgs.writeShellScript "v6_routes.sh" "${lib.getExe' pkgs.iproute2 "ip"} -6 r | wc -l";
     in
@@ -35,7 +35,7 @@
   networking.firewall.allowedTCPPorts = [ 179 ];
   services.bird =
     let
-      roadrv = pkgs.callPackage ./ROA.nix { inherit (inputs) registry; };
+      roadrv = pkgs.callPackage ./pkg/ROA.nix { inherit (inputs) registry; };
     in
     {
       enable = true;

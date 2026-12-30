@@ -11,11 +11,11 @@
   ...
 }:
 {
-  networking = {
-    dhcpcd.denyInterfaces = [
-      interface
-    ];
-  };
+
+  networking.dhcpcd.denyInterfaces = [
+    interface
+  ];
+
   services = {
     kea.dhcp4 = {
       enable = true;

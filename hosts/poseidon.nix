@@ -16,6 +16,7 @@ in
   imports =
     let
       inetConf = {
+        macAddress = "00:50:56:89:2b:9b";
         hostName = "poseidon";
         domain = "16.dapperepoging.nl";
         iface = mainIface;
@@ -26,7 +27,6 @@ in
           address = "fe80::c1c0";
           interface = mainIface;
         };
-        macAddress = "00:50:56:89:2b:9b";
       };
 
       dn42Conf = {

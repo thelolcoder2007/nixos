@@ -1,6 +1,24 @@
 { config, ... }:
 
 {
+  imports = [
+    ../../../base/sops.nix
+  ];
+  sops = {
+    secrets."asterisk/0001_password" = { };
+    templates."pjsip-auth.conf" = {
+      owner = "asterisk";
+      group = "asterisk";
+      reloadUnits = [ "asterisk.service" ];
+      content = ''
+        [0001]
+        type=auth
+        auth_type=userpass
+        username=0001
+        password=${config.sops.placeholder."asterisk/0001_password"}
+      '';
+    };
+  };
   services.asterisk = {
     enable = true;
     confFiles = {
@@ -54,11 +72,7 @@
         callerid="NLGLD-MNT" <+042438420001>
         dtmf_mode=rfc4733
 
-        [0001]
-        type=auth
-        auth_type=userpass
-        username=0001
-        password=SECRET_PASSWORD
+        #include ${config.sops.templates."pjsip-auth.conf".path}
 
         [0001]
         type=aor
@@ -140,7 +154,7 @@
         ; Calls destined for local networks.
         [ext-local]
         ; route <OWN_PREFIX>0001 calls to your local extension <EXT_NAME>
-        exten => 0001,1,Dial(PJSIP/+04243842,30)  ;
+        exten => 0001,1,Dial(PJSIP/0001,30)
 
 
         ; Inter-PBX routing for both inbound and outbound calls.

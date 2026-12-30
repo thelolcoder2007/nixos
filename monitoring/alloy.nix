@@ -8,7 +8,9 @@
   services.alloy.enable = true;
 
   systemd.services.alloy.serviceConfig = {
-    DynamicUser = lib.mkForce false; # Do NOT run Alloy as DynamicUser since I want to give it access to nginx logs without having them be world-readable
+    # Do NOT run Alloy as DynamicUser since I want to give it access to logs without having them be world-readable
+    # Instead, run it as its own user and group
+    DynamicUser = lib.mkForce false;
     User = config.users.users.alloy.name;
     Group = config.users.groups.alloy.name;
   };

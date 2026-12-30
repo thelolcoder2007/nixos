@@ -1,4 +1,9 @@
-{ config, peers, ... }:
+{
+  config,
+  peers,
+  mainIface,
+  ...
+}:
 
 {
   imports = [
@@ -7,7 +12,7 @@
   networking = {
     firewall = {
       trustedInterfaces = [
-        "ens192"
+        mainIface
         "ens224"
       ];
       extraInputRules = builtins.concatStringsSep "\n" (
@@ -26,25 +31,16 @@
       '';
       checkReversePath = false;
     };
-    nftables.tables = {
-      dn42-natv4 = {
-        family = "ip";
-        content = ''
-          chain postrouting {
-           	type nat hook postrouting priority srcnat - 5; policy accept;
-           	oifname "dn42_*" meta mark & 0x00ff0000 == 0x00040000 counter snat to ${(builtins.elemAt config.networking.interfaces.ens224.ipv4.addresses 0).address}
-          }
-        '';
-      };
-      dn42-natv6 = {
-        family = "ip6";
-        content = ''
-          chain postrouting {
-          	type nat hook postrouting priority srcnat - 5; policy accept;
-           	oifname "dn42_*" meta mark & 0x00ff0000 == 0x00040000 counter snat to ${(builtins.elemAt config.networking.interfaces.ens224.ipv6.addresses 0).address}
-          }
-        '';
-      };
+
+    nftables.tables.dn42-nat = {
+      family = "inet";
+      content = ''
+        chain postrouting {
+         	type nat hook postrouting priority srcnat - 5; policy accept;
+         	meta nfproto ipv4 oifname "dn42_*" meta mark & 0x00ff0000 == 0x00040000 counter snat to ${(builtins.elemAt config.networking.interfaces.ens224.ipv4.addresses 0).address}
+         	meta nfproto ipv6 oifname "dn42_*" meta mark & 0x00ff0000 == 0x00040000 counter snat to ${(builtins.elemAt config.networking.interfaces.ens224.ipv6.addresses 0).address}
+        }
+      '';
     };
   };
 }

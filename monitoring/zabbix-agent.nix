@@ -43,20 +43,13 @@
       + ",127.0.0.1,::1,10.0.111.8,2a07:54c1:4932:111::8";
     settings = {
       Hostname = config.networking.hostName;
-      UserParameter =
-        let
-          nix-pkgs-list = pkgs.writeShellScript "linecount-nixpkgs.sh" ''
-            cat /etc/current-system-packages | wc -l
-          '';
-        in
-        [
-          "ss.tcp.listening.netstat,'${lib.getExe' pkgs.net-tools "netstat"} --tcp --listening --numeric-ports'"
-          "x.system.sw.packages.get,${nix-pkgs-list}"
-        ];
+      UserParameter = [
+        "ss.tcp.listening.netstat,'${lib.getExe' pkgs.net-tools "netstat"} --tcp --listening --numeric-ports'"
+        "x.system.sw.packages.get,${lib.getExe' pkgs.coreutils "cat"} /etc/current-system-packages | wc -l"
+      ];
     };
     package = pkgs.zabbix74.agent2;
   };
-  # systemd.services.zabbix-agent.serviceConfig.ReadOnlyPaths = [ "/etc/nixos/nixos" ];
   environment.etc."current-system-packages".text =
     let
       packages = map (p: "${p.name}") config.environment.systemPackages;

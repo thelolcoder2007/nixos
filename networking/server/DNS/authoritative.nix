@@ -10,7 +10,7 @@
 }:
 let
   dbPath = "/var/lib/powerdns/dnssec.bind.sqlite3";
-  lib = pkgs.lib // inputs.dns.lib;
+  lib = pkgs.lib // inputs.dns.lib; # Small beunsel, don't mind this
 
   localhost = pkgs.writeText "localhost.zone" (
     lib.toString "localhost" (import ./zones/localhost.zone.nix)
@@ -33,7 +33,7 @@ let
       lib.toString (lib.removeSuffix "." zone) (
         import ./zones/${zone}zone.nix {
           inherit inputs;
-          inherit (config._module.args) mainIface;
+          inherit (config._module.args) mainIface; # More beun
         }
       )
     )
@@ -116,29 +116,6 @@ in
     ];
   };
 
-  services.powerdns = {
-    enable = true;
-    extraConfig = ''
-      launch=bind
-      bind-config=${named-conf-path}
-      bind-dnssec-db=${dbPath}
-
-      # Networking
-      local-address=0.0.0.0,::
-      local-port=${toString (conf.listenPort or 53)}
-
-      distributor-threads=3
-      loglevel=9
-      log-dns-details=yes
-
-      api=yes
-      api-key=$scrypt$ln=10,p=1,r=8$GL7O1Twd82+b3KxSjHPPiA==$9Ti1qEto0CHZoDVyrjfUenecUehSFfx3+lvIio7TjLk=
-      webserver=yes
-      webserver-address=127.0.0.1
-      webserver-port=8081
-    '';
-  };
-
   networking.firewall = {
     allowedTCPPorts = [ (conf.listenPort or 53) ];
     allowedUDPPorts = [ (conf.listenPort or 53) ];
@@ -150,9 +127,34 @@ in
     dnstop
   ];
 
-  services.zabbixAgent.settings.UserParameter = [
-    "pdns.auth.metrics,${lib.getExe pkgs.curl} -s -f -m 5 -H 'X-API-Key: $(${lib.getExe' pkgs.coreutils-full "cat"} ${
-      config.sops.secrets."powerdns-apikey".path
-    })' http://127.0.0.1:8081/metrics"
-  ];
+  services = {
+    powerdns = {
+      enable = true;
+      extraConfig = ''
+        launch=bind
+        bind-config=${named-conf-path}
+        bind-dnssec-db=${dbPath}
+
+        # Networking
+        local-address=0.0.0.0,::
+        local-port=${toString (conf.listenPort or 53)}
+
+        distributor-threads=3
+        loglevel=9
+        log-dns-details=yes
+
+        api=yes
+        api-key=$scrypt$ln=10,p=1,r=8$GL7O1Twd82+b3KxSjHPPiA==$9Ti1qEto0CHZoDVyrjfUenecUehSFfx3+lvIio7TjLk=
+        webserver=yes
+        webserver-address=127.0.0.1
+        webserver-port=8081
+      '';
+    };
+
+    zabbixAgent.settings.UserParameter = [
+      "pdns.auth.metrics,${lib.getExe pkgs.curl} -s -f -m 5 -H 'X-API-Key: $(${lib.getExe' pkgs.coreutils-full "cat"} ${
+        config.sops.secrets."powerdns-apikey".path
+      })' http://127.0.0.1:8081/metrics"
+    ];
+  };
 }

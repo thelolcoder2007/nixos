@@ -59,16 +59,9 @@
   };
   # Make sure thet ACME can happen with `--nginx` and not with `--standalone`
   services.nginx.virtualHosts."grafana.16.dapperepoging.nl".locations = {
-    "/" = {
-      return = "301 https://$host$request_uri:${toString config.services.grafana.settings.server.http_port}";
-    };
-    "^~ /.well-known/acme-challenge/" = {
-      root = "/var/lib/acme/acme-challenge";
-      extraConfig = ''
-        auth_basic off;
-        auth_request off;
-      '';
-    };
+    "/".return =
+      "301 https://$host$request_uri:${toString config.services.grafana.settings.server.http_port}";
+    "^~ /.well-known/acme-challenge/".root = "/var/lib/acme/acme-challenge";
   };
   users.groups.grafana.members = with config.users.users; [ alloy.name ];
   x.alloy.logfile."grafana".path = "/var/lib/grafana/data/log/grafana.log";

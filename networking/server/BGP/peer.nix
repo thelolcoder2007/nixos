@@ -28,37 +28,38 @@
       ];
     }
   );
+  networking = {
+    firewall.allowedUDPPorts = map (peer: peer.localPort) peers;
+    wireguard.interfaces = lib.genAttrs' peers (
+      peer:
+      lib.nameValuePair "dn42_${peer.asnum}" {
+        privateKeyFile = config.sops.secrets."bgp-${peer.name}-privatekey".path;
+        allowedIPsAsRoutes = false;
+        listenPort = peer.localPort;
+        mtu = 1420;
+        peers = [
+          {
+            publicKey = peer.publickey;
+            allowedIPs = [
+              # keep-sorted start
+              "10.0.0.0/8"
+              "172.20.0.0/14"
+              "172.31.0.0/16"
+              "fd00::/8"
+              "fe80::${peer.dn42Endpoint-LL}/128"
+              # keep-sorted end
+            ];
+            endpoint = "${peer.clearnetEndpoint}:${peer.remotePort}";
+            name = peer.asnum;
+          }
+        ];
 
-  networking.firewall.allowedUDPPorts = map (peer: peer.localPort) peers;
-  networking.wireguard.interfaces = lib.genAttrs' peers (
-    peer:
-    lib.nameValuePair "dn42_${peer.asnum}" {
-      privateKeyFile = config.sops.secrets."bgp-${peer.name}-privatekey".path;
-      allowedIPsAsRoutes = false;
-      listenPort = peer.localPort;
-      mtu = 1420;
-      peers = [
-        {
-          publicKey = peer.publickey;
-          allowedIPs = [
-            # keep-sorted start
-            "10.0.0.0/8"
-            "172.20.0.0/14"
-            "172.31.0.0/16"
-            "fd00::/8"
-            "fe80::${peer.dn42Endpoint-LL}/128"
-            # keep-sorted end
-          ];
-          endpoint = "${peer.clearnetEndpoint}:${peer.remotePort}";
-          name = peer.asnum;
-        }
-      ];
-
-      postSetup = ''
-        ${lib.getExe' pkgs.iproute2 "ip"} -6 addr add fe80::2/128 peer fe80::${peer.dn42Endpoint-LL}/128 dev dn42_${peer.asnum}
-      '';
-    }
-  );
+        postSetup = ''
+          ${lib.getExe' pkgs.iproute2 "ip"} -6 addr add fe80::2/128 peer fe80::${peer.dn42Endpoint-LL}/128 dev dn42_${peer.asnum}
+        '';
+      }
+    );
+  };
 
   services.bird.config = lib.mkAfter (
     lib.concatMapStringsSep "\n" (peer: ''

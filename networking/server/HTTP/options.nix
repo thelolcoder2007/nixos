@@ -9,62 +9,170 @@ let
   inherit (lib) mkOption mkEnableOption types;
   cfg = config.x.nginx.virtualHosts;
   clientScript = pkgs.writeShellScript "client.sh" ''
-
     # Kioubit Certificate Authority client script
-    # Adapted for NixOS by Erents
-    # Version 1.1.2-NIXOS
+    # Adapted for NixOS by Erents (AS4242423842)
+    VERSION="2.1.0-NIXOS"
 
     set -eu
 
-    ENDPOINT="https://dn42.g-load.eu/utilityAPI/ca/v1/request"
+    ENDPOINT="https://dn42.g-load.eu/utilityAPI/ca/v2/request"
     TOKEN_FILE="''${TOKEN_FILE:-token.txt}"
+    KEY_FILE="''${KEY_FILE:-server.key}"
+    CERT_FILE="''${CERT_FILE:-signed.crt}"
+
+    die() {
+        code=$1
+        shift
+        printf 'Error: %s\n' "$*" >&2
+        exit "$code"
+    }
 
     performRequest() {
       csr_data="$1"
 
-      if [ -z "$csr_data" ]; then
-          echo "Error: CSR data is empty."
-          exit 1
-      fi
+      [ -n "$csr_data" ] || die 1 "CSR data is empty."
 
       if [ ! -f "$TOKEN_FILE" ]; then
-        echo "Error: Token file '$TOKEN_FILE' is missing. It must be generated once on the webpage and then saved as a file called '$TOKEN_FILE'"
+        die 2 "Token file '$TOKEN_FILE' is missing. Generate it once on the webpage and save it as '$TOKEN_FILE'"
+      fi
+
+      api_token=$(cat "$TOKEN_FILE")
+
+      exit_code=0
+      result=$(printf "%s" "$api_token" | ${lib.getExe pkgs.curl} \
+              --silent --connect-timeout 15 --max-time 60 \
+              -w '|%header{x-client-notice}|%{http_code}' \
+              "$ENDPOINT" --form "token=<-" \
+              --form-string "csr=$csr_data" \
+              --form-string "client_version=$VERSION") || exit_code=$?
+
+      if [ "$exit_code" -ne 0 ]; then
+            die 1 "Request failed (curl exit code $exit_code)."
+      fi
+
+      http_code=''${result##*"|"}
+      result=''${result%"|"*}
+      notice=''${result##*"|"}
+      result=''${result%"|"*}
+
+      # Gracefully handle older curl versions
+      case $notice in
+          "" | *"%header"* | *"{x-client-notice}"*) notice= ;;
+      esac
+
+      if [ -n "$notice" ]; then
+          printf 'NOTICE: %s\n' "$notice" >&2
+      fi
+
+      case $http_code in
+            2??) ;;
+            *)
+                die 1 "Remote message:" "$result"
+                ;;
+      esac
+
+      printf '%s\n' "$result" > signed.crt
+    }
+
+
+    sign_existing_csr() {
+      csr_path="$1"
+      if [ ! -f "$csr_path" ]; then
+        echo "Certificate signing request (CSR) missing. It needs to be present under the filename '$csr_path'"
+        echo "You can generate a CSR using this command:"
+        echo 'openssl req -nodes -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -keyout server.key -out request.csr -subj "/CN=your-domain.dn42" -addext "subjectAltName = DNS:your-domain.dn42, DNS:*.your-domain.dn42"'
         exit 2
       fi
 
-      api_token=$(${lib.getExe' pkgs.coreutils "cat"} "$TOKEN_FILE")
-
-      exit_code=0
-      result=$(${lib.getExe pkgs.curl} --fail-with-body --silent "$ENDPOINT" -F "csr=$csr_data" -F "token=$api_token") || exit_code=$?
-      if [ $exit_code -ne 0 ]; then
-        echo "Error: Remote error message:"
-        echo "$result"
-        exit 1
-      fi
-
-      echo "$result" > signed.crt
-      echo "Saved signed certificate to 'signed.crt'"
-      echo "Success"
-      echo "--- The following files need to be configured in your webserver ---"
-      echo "Private key: server.key"
-      echo "Signed certificate: signed.crt"
+      printf "Requesting signature for CSR...\n"
+      csr_content=$(cat "$csr_path")
+      performRequest "$csr_content"
+      printf 'Success. Signed certificate saved to: %s\n' "$CERT_FILE"
     }
 
     get_certificate() {
       domain="$1"
-      echo "CSR request for: ''${domain}, *.''${domain}. If you need to customize this, create a custom CSR and then use the 'sign_csr' command"
-      echo "Generating private key and CSR..."
+      case "$domain" in *"*"*)
+        die 1 "The entered domain contains '*'. This script will already generate a wildcard certificate by default."
+      esac
+
+      printf 'Generating private key and CSR for: [%s, *.%s]. ' "$domain" "$domain" >&2
+      printf "To customize SANs, create a custom CSR and use 'sign_csr'.\n" >&2
       csr_content=$(${lib.getExe pkgs.openssl} req -nodes -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -keyout server.key -out - -subj "/CN=''${domain}" -addext "subjectAltName = DNS:''${domain}, DNS:*.''${domain}" 2>/dev/null)
+
+      printf "Requesting signature for CSR...\n"
       performRequest "$csr_content"
+      printf 'Success. Private key saved to: %s | Signed certificate saved to: %s\n' "$KEY_FILE" "$CERT_FILE"
     }
 
-    # MAIN
-    if [ -z "''${2-}" ]; then
-      echo "Error: Domain argument missing"
-      exit 2
+    print_usage() {
+        cat << EOF
+    Usage: $0 <command> [argument]
+
+    Commands:
+      get_certificate <domain.dn42>     Generate a new key and request a cert (includes wildcard SAN).
+      sign_csr [path_to_csr]            Sign an existing CSR (default: request.csr).
+
+    Options:
+      -h, --help                        Show this help message.
+      -V, --version                     Show script version.
+
+    Environment Variables:
+      TOKEN_FILE   Path to your token file (default: token.txt)
+      KEY_FILE     Path for generated private key (default: server.key)
+      CERT_FILE    Path for signed certificate (default: signed.crt)
+
+    Script version: v''${VERSION}
+    EOF
+    }
+
+    while [ "$#" -gt 0 ]; do
+        case $1 in
+            -h | --help | help)
+                print_usage
+                exit 0
+                ;;
+            -V | --version)
+                printf 'v%s\n' "$VERSION"
+                exit 0
+                ;;
+            --)
+                shift
+                break
+                ;;
+            -*)
+                print_usage >&2
+                die 2 "Unknown option: '$1'"
+                ;;
+            *)
+                break
+                ;;
+        esac
+    done
+
+    if [ "$#" -eq 0 ]; then
+        print_usage >&2
+        exit 2
     fi
-    get_certificate "$2"
-    exit 0
+
+    cmd=$1
+    shift
+
+    case $cmd in
+        get_certificate)
+            [ "$#" -ge 1 ] || die 2 "Domain argument missing."
+            [ "$#" -le 1 ] || die 2 "Unexpected extra argument(s); use 'sign_csr' for multi-domain certs."
+            get_certificate "$1"
+            ;;
+        sign_csr)
+            [ "$#" -le 1 ] || die 2 "Unexpected extra argument(s)."
+            sign_existing_csr "''${1:-request.csr}"
+            ;;
+        *)
+            print_usage >&2
+            die 2 "Unknown command: '$cmd'"
+            ;;
+    esac
   '';
 in
 {
