@@ -6,7 +6,12 @@
 }:
 let
   cfg = config.services.openttd;
-  inherit (lib) mkEnableOption mkOption types;
+  inherit (lib)
+    mkEnableOption
+    mkPackageOption
+    mkOption
+    types
+    ;
   tomlFormat = pkgs.formats.toml { };
   default_cfg = ''
     [network]
@@ -62,10 +67,11 @@ in
 {
   options.services.openttd = {
     enable = mkEnableOption "Enable OpenTTD dedicated server";
-    package = mkOption {
-      type = types.package;
-      default = pkgs.openttd;
-      description = "OpenTTD package to use for the dedicated server";
+    package = mkPackageOption pkgs "openttd" { };
+    configFile = mkOption {
+      type = types.nullOr (types.pathWith { inStore = true; });
+      default = null;
+      description = "Configuration file. If config file is not null, the options settings, port and adminPort have no use.";
     };
     port = mkOption {
       type = types.port;
@@ -76,11 +82,6 @@ in
       type = types.port;
       default = 3977;
       description = "Port for remote management of OpenTTD dedicated server. This sets settings.network.server_admin_port.";
-    };
-    configFile = mkOption {
-      type = types.nullOr (types.pathWith { inStore = true; });
-      default = null;
-      description = "Configuration file. If config file is not null, the options settings, port and adminPort have no use.";
     };
     settings = mkOption {
       type = tomlFormat.type;

@@ -1,4 +1,4 @@
-{ config, lib, ... }:
+{ config, ... }:
 
 {
   services.asterisk = {
@@ -184,19 +184,5 @@
       '';
     };
   };
-  environment.etc."${lib.removePrefix "/etc/" config.services.alloy.configPath}/asterisk.alloy".text =
-    ''
-      local.file_match "asterisk" {
-        path_targets = [{
-          __path__ = "/var/log/asterisk/Master.csv",
-          job      = "asterisk",
-          host     = "${config.networking.hostName}",
-        }]
-      }
-
-      loki.source.file "asterisk" {
-        targets    = local.file_match.asterisk.targets
-        forward_to = [loki.write.default.receiver]
-      }
-    '';
+  x.alloy.logfile."asterisk".path = "/var/log/asterisk/Master.csv";
 }

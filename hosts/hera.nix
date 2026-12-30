@@ -1,5 +1,6 @@
 {
   config,
+  inputs,
   lib,
   pkgs,
   ...
@@ -31,7 +32,13 @@ in
     [
       (import ../monitoring/zabbix-proxy.nix {
         serverAddr = "10.0.111.8";
-        inherit config lib pkgs;
+        serverHost = "";
+        inherit
+          config
+          inputs
+          lib
+          pkgs
+          ;
       })
       # keep-sorted start
       (import ../networking/client/static.nix { conf = staticConf; })

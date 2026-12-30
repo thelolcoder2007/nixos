@@ -1,5 +1,4 @@
 {
-  config,
   inputs,
   lib,
   pkgs,
@@ -9,7 +8,6 @@
 {
   services.factorio = {
     enable = true;
-    # package = inputs.nixpkgs-small.legacyPackages.${pkgs.stdenv.hostPlatform.system}.factorio-headless;
     admins = [ ];
     mods =
       let
@@ -53,19 +51,6 @@
     StateDirectoryMode = "0755";
     UMask = lib.mkForce "0003";
   }; # Allow world-read for log tailing
-  environment.etc."${lib.removePrefix "/etc/" config.services.alloy.configPath}/factorio.alloy".text =
-    ''
-      local.file_match "factorio" {
-        path_targets = [{
-          __path__ = "/var/lib/private/factorio/factorio-current.log",
-          job      = "factorio",
-          host     = "${config.networking.hostName}",
-        }]
-      }
 
-      loki.source.file "factorio" {
-        targets    = local.file_match.factorio.targets
-        forward_to = [loki.write.default.receiver]
-      }
-    '';
+  x.alloy.logfile."factorio".path = "/var/lib/private/factorio/factorio-current.log";
 }

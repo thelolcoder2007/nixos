@@ -8,24 +8,16 @@
 let
   inherit (lib)
     mkEnableOption
-    mkOption
-    types
+    mkPackageOption
     mkIf
     ;
   cfg = config.services.mindustry-server;
 in
 {
-  options = {
-    services.mindustry-server = {
-      enable = mkEnableOption "Mindustry server";
-
-      openFirewall = mkEnableOption "Open ports in the firewall for the mindustry server";
-      package = mkOption {
-        type = types.package;
-        default = pkgs.mindustry-server;
-        description = "Mindustry server package to run";
-      };
-    };
+  options.services.mindustry-server = {
+    enable = mkEnableOption "Mindustry server";
+    openFirewall = mkEnableOption "Open ports in the firewall for the mindustry server";
+    package = mkPackageOption pkgs "mindustry-server" { };
   };
 
   config = mkIf cfg.enable {

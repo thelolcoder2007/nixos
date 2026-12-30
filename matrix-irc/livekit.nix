@@ -4,12 +4,12 @@
   imports = [
     ../base/sops.nix
   ];
-  sops.secrets."lk-jwt_key" = {
-    restartUnits = [
-      "lk-jwt-service.service"
-      "livekit.service"
-    ];
-  };
+
+  sops.secrets."lk-jwt_key".restartUnits = [
+    "lk-jwt-service.service"
+    "livekit.service"
+  ];
+
   systemd.services.lk-jwt-service.environment = {
     "LIVEKIT_FULL_ACCESS_HOMESERVERS" = "*";
   };
@@ -24,9 +24,7 @@
       keyFile = config.sops.secrets.lk-jwt_key.path;
       settings = {
         port = 7880;
-        bind_addresses = [
-          "::"
-        ];
+        bind_addresses = [ "::" ];
         rtc = {
           tcp_port = 7881;
           port_range_start = 50100;

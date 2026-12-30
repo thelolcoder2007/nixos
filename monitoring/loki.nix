@@ -1,6 +1,10 @@
 { config, ... }:
 # Loki the server
 {
+  imports = [
+    ../networking/server/HTTP/options.nix
+    ../networking/server/HTTP/defaults.nix
+  ];
   services.loki = {
     enable = true;
     configuration = {

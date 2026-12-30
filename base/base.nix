@@ -28,7 +28,7 @@
         path = "/etc/ssh/ssh_host_ed25519_key.pub";
         mode = "0444";
       };
-      github_token.sopsFile = ../secrets/common.yml;
+      "github_token".sopsFile = ../secrets/common.yml;
     };
   };
 
@@ -52,9 +52,7 @@
       !include ${config.sops.templates."nix-github-token.env".path}
     '';
     settings = {
-      trusted-users = [
-        "thomas"
-      ];
+      trusted-users = [ "thomas" ];
       cores = 0;
       max-jobs = "auto";
       experimental-features = [

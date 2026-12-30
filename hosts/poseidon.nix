@@ -147,7 +147,6 @@ in
           inputs
           lib
           pkgs
-          mainIface
           ;
       })
       (import ../networking/server/BOOTPS/dhcp-server.nix {

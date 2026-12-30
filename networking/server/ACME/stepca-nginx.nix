@@ -1,4 +1,3 @@
-{ ... }:
 {
   imports = [
     ../HTTP/defaults.nix

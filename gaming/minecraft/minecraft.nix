@@ -1,6 +1,5 @@
 {
   config,
-  lib,
   pkgs,
   ...
 }:
@@ -11,13 +10,14 @@
   ];
   services.minecraft-server = {
     enable = true;
-    package = pkgs.minecraftServers.vanilla-26-3; # Force minecraft server version
+    package = pkgs.minecraftServers.vanilla-26-4; # Force minecraft server version
     declarative = true;
     eula = true;
     openFirewall = true;
     jvmOpts = "-Djava.net.preferIPV4stack=false -Djava.net.preferIPv6Addresses=true -Xms1024M -Xmx2048M";
     whitelist = {
       # keep-sorted start
+      alwaysstripe = "f445d4bd-7ac9-4e95-b462-212ca4427500";
       bitjammer66 = "8b05ee6a-5029-45e1-ad21-bc3fe4668dfe";
       gamemax2007 = "c3b97809-1aba-4c4b-a9f6-06f86a59188c";
       larsdeblaze = "60d1a6e2-792a-4e1c-9ed9-e22c13e18328";
@@ -45,6 +45,11 @@
         uuid = "4471b323-eaac-4112-ae0c-99f9fa0fdb06";
         bypassesPlayerLimit = true;
       }
+      {
+        name = "alwaysstripe";
+        uuid = "f445d4bd-7ac9-4e95-b462-212ca4427500";
+        bypassesPlayerLimit = true;
+      }
     ];
     serverProperties = {
       # keep-sorted start
@@ -61,17 +66,9 @@
     minecraft.name
     alloy.name
   ];
-
-  environment.etc."${lib.removePrefix "/etc/" config.services.alloy.configPath}/minecraft.alloy".text =
-    ''
-      local.file_match "minecraft" {
-        path_targets = [{
-          __path__ = "/var/lib/minecraft-ds/logs/latest.log",
-          job      = "minecraft",
-          host     = "${config.networking.hostName}",
-        }]
-      }
-
+  x.alloy.logfile."minecraft" = {
+    path = "/var/lib/minecraft-ds/logs/latest.log";
+    extraConfig = ''
       loki.source.file "minecraft" {
         targets    = local.file_match.minecraft.targets
         forward_to = [loki.process.minecraft.receiver]
@@ -95,4 +92,5 @@
         forward_to = [loki.write.default.receiver]
       }
     '';
+  };
 }

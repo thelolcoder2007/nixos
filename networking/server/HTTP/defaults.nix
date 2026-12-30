@@ -45,24 +45,9 @@
         lib.flatten (map (vhost: vhost.listen) (builtins.attrValues config.services.nginx.virtualHosts))
       ))
     );
-  environment.etc."${lib.removePrefix "/etc/" config.services.alloy.configPath}/nginx.alloy".text = ''
-    local.file_match "nginx" {
-      path_targets = [{
-        __path__ = "/var/log/nginx/access.log",
-        job      = "nginx-access",
-        host     = "${config.networking.hostName}",
-      },
-      {
-        __path__ = "/var/log/nginx/error.log",
-        job      = "nginx-error",
-        host     = "${config.networking.hostName}",
-      }]
-    }
-
-    loki.source.file "nginx" {
-      targets    = local.file_match.nginx.targets
-      forward_to = [loki.write.default.receiver]
-    }
-  '';
   users.groups.nginx.members = [ config.users.users.alloy.name ];
+  x.alloy.logfile = {
+    "nginx_access".path = "/var/log/nginx/access.log";
+    "nginx_error".path = "/var/log/nginx/error.log";
+  };
 }

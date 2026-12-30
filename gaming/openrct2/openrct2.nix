@@ -1,5 +1,4 @@
 {
-  config,
   lib,
   pkgs,
   ...
@@ -108,32 +107,8 @@ in
   };
 
   networking.firewall.allowedTCPPorts = [ port ];
-
-  environment.etc."${lib.removePrefix "/etc/" config.services.alloy.configPath}/openrct2.alloy".text =
-    ''
-      local.file_match "openrct2-server" {
-        path_targets = [{
-          __path__ = "/var/lib/private/openrct2/serverLogs/*/*.txt",
-          job      = "openrct2-server",
-          host     = "${config.networking.hostName}",
-        }]
-      }
-
-      loki.source.file "openrct2-server" {
-        targets    = local.file_match.openrct2-server.targets
-        forward_to = [loki.write.default.receiver]
-      }
-      local.file_match "openrct2-chats" {
-        path_targets = [{
-          __path__ = "/var/lib/private/openrct2/chatLogs/*.txt",
-          job      = "openrct2-chats",
-          host     = "${config.networking.hostName}",
-        }]
-      }
-
-      loki.source.file "openrct2-chats" {
-        targets    = local.file_match.openrct2-chats.targets
-        forward_to = [loki.write.default.receiver]
-      }
-    '';
+  x.alloy.logfile = {
+    "openrct2_chats".path = "/var/lib/private/openrct2/chatLogs/*.txt";
+    "openrct2_server".path = "/var/lib/private/openrct2/serverLogs/*/*.txt";
+  };
 }

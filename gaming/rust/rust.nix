@@ -20,14 +20,17 @@ in
     ];
     resources.memoryLimit = "8G";
   };
-  networking.firewall.allowedTCPPorts = [
-    28015
-    28016
-  ];
-  networking.firewall.allowedUDPPorts = [
-    28015
-    28016
-  ];
+  networking.firewall =
+    let
+      ports = [
+        28015
+        28016
+      ];
+    in
+    {
+      allowedTCPPorts = ports;
+      allowedUDPPorts = ports;
+    };
   programs.nix-ld = {
     enable = lib.mkForce true;
     libraries = with pkgs; [

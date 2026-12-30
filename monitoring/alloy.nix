@@ -2,14 +2,17 @@
 # Alloy the client
 
 {
+  imports = [
+    ./options/alloy.nix
+  ];
   services.alloy.enable = true;
-  systemd.services.alloy = {
-    serviceConfig = {
-      DynamicUser = lib.mkForce false; # Do NOT run Alloy as DynamicUser since I want to give it access to nginx logs without having them be world-readable
-      User = config.users.users.alloy.name;
-      Group = config.users.groups.alloy.name;
-    };
+
+  systemd.services.alloy.serviceConfig = {
+    DynamicUser = lib.mkForce false; # Do NOT run Alloy as DynamicUser since I want to give it access to nginx logs without having them be world-readable
+    User = config.users.users.alloy.name;
+    Group = config.users.groups.alloy.name;
   };
+
   users = {
     groups.alloy.members = with config.users.users; [ alloy.name ];
     users.alloy = {
