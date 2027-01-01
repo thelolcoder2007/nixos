@@ -135,11 +135,11 @@
     "registry": {
       "flake": false,
       "locked": {
-        "lastModified": 1798702673,
-        "narHash": "sha256-Jj30SdyTpJXKuGbRDPcYBRq7ybH6BRGTDRL2eg0J3xc=",
+        "lastModified": 1798744954,
+        "narHash": "sha256-5gB9jxz+v+y9S6Weplv4DYBTSl4lYN4Jp8lUrOo7+5k=",
         "ref": "refs/heads/master",
-        "rev": "44a0859b78b85243d76ba9ff89113beae9c2b41a",
-        "revCount": 17507,
+        "rev": "0c5917c21b5feb3d6e4a66bb5830766dfcbb325b",
+        "revCount": 17513,
         "type": "git",
         "url": "ssh://git@git.dn42/dn42/registry"
       },
